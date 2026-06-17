@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#6c5ce7" />
+<title>VecomProjects — Websites die werken, uit Hengelo</title>
+<meta name="description" content="VecomProjects bouwt frisse, snelle websites voor ondernemers. Gevestigd in Hengelo. Prijs op maat, duidelijke afspraken, geen verrassingen." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c5ce7'/%3E%3Cpath d='M9 10l7 13 7-13' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- Animated cursor glow -->
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+<!-- Decorative floating background blobs -->
+<div class="bg-decor" aria-hidden="true">
+  <span class="blob blob--1"></span>
+  <span class="blob blob--2"></span>
+  <span class="blob blob--3"></span>
+  <span class="grid-dots"></span>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="brand" aria-label="VecomProjects home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="34" height="34"><rect width="32" height="32" rx="9" fill="url(#brandg)"/><path d="M8.5 9.5l7.5 14 7.5-14" stroke="white" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="brandg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6c5ce7"/><stop offset="1" stop-color="#8e7bff"/></linearGradient></defs></svg>
+      </span>
+      <span class="brand__name">Vecom<span>Projects</span></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Hoofdmenu">
+      <a href="#diensten">Diensten</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#werk">Werk</a>
+      <a href="#prijzen">Prijzen</a>
+      <a href="#over">Over ons</a>
+    </nav>
+
+    <a href="#contact" class="btn btn--primary nav__cta">
+      <span>Start je project</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <button class="nav__burger" id="burger" aria-label="Menu openen" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__mobile" id="navMobile">
+    <a href="#diensten">Diensten</a>
+    <a href="#werkwijze">Werkwijze</a>
+    <a href="#werk">Werk</a>
+    <a href="#prijzen">Prijzen</a>
+    <a href="#over">Over ons</a>
+    <a href="#contact" class="btn btn--primary">Start je project</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <span class="pill reveal" data-reveal>
+        <span class="pill__dot"></span> Webdesign &amp; development uit Hengelo
+      </span>
+
+      <h1 class="hero__title reveal" data-reveal>
+        Wij bouwen websites
+        <span class="hero__rotator">
+          <span class="hero__word-track">
+            <span>die opvallen.</span>
+            <span>die converteren.</span>
+            <span>die snel zijn.</span>
+            <span>die kloppen.</span>
+          </span>
+        </span>
+      </h1>
+
+      <p class="hero__lead reveal" data-reveal>
+        VecomProjects maakt frisse, snelle websites voor ondernemers en bedrijven.
+        <strong>Prijs op maat</strong>, <strong>duidelijke afspraken</strong> en geen verrassingen achteraf.
+        Gewoon een site waar je trots op bent.
+      </p>
+
+      <div class="hero__cta reveal" data-reveal>
+        <a href="#contact" class="btn btn--primary btn--lg magnetic">
+          <span>Vraag een offerte aan</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#werk" class="btn btn--ghost btn--lg">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <span>Bekijk ons werk</span>
+        </a>
+      </div>
+
+      <ul class="hero__trust reveal" data-reveal>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Vaste prijsafspraak</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Persoonlijk contact</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Razendsnel geleverd</li>
+      </ul>
+    </div>
+
+    <!-- Animated hero illustration: a "browser" building itself -->
+    <div class="hero__art reveal" data-reveal>
+      <div class="float-card float-card--rocket" data-float="1">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 13c-1 3 0 6 0 6s3 1 6 0M12 2c5 3 7 8 6 14l-4 4-4-4C8 9 9 5 12 2z" stroke="#ff7a59" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9" r="1.6" fill="#ff7a59"/></svg>
+        <span>+58% sneller</span>
+      </div>
+      <div class="float-card float-card--chat" data-float="2">
+        <span class="float-card__avatar">🙂</span>
+        <span>"Precies wat we wilden!"</span>
+      </div>
+
+      <div class="browser tilt" data-tilt>
+        <div class="browser__bar">
+          <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+          <span class="browser__url">vecomprojects.nl</span>
+        </div>
+        <div class="browser__screen">
+          <div class="skeleton skeleton--nav">
+            <span class="skeleton__logo"></span>
+            <span class="skeleton__pill"></span>
+          </div>
+          <div class="skeleton__hero">
+            <span class="bar bar--1"></span>
+            <span class="bar bar--2"></span>
+            <span class="bar bar--3"></span>
+            <span class="skeleton__btn"></span>
+          </div>
+          <div class="skeleton__cards">
+            <span class="scard"></span><span class="scard"></span><span class="scard"></span>
+          </div>
+          <div class="build-cursor"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#diensten" class="hero__scroll" aria-label="Scroll naar beneden">
+    <span class="mouse"><span></span></span>
+  </a>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Webdesign</span><span class="sep">✦</span>
+    <span>Development</span><span class="sep">✦</span>
+    <span>Webshops</span><span class="sep">✦</span>
+    <span>SEO</span><span class="sep">✦</span>
+    <span>Onderhoud</span><span class="sep">✦</span>
+    <span>Branding</span><span class="sep">✦</span>
+    <span>Webdesign</span><span class="sep">✦</span>
+    <span>Development</span><span class="sep">✦</span>
+    <span>Webshops</span><span class="sep">✦</span>
+    <span>SEO</span><span class="sep">✦</span>
+    <span>Onderhoud</span><span class="sep">✦</span>
+    <span>Branding</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- ===================== STATS ===================== -->
+<section class="stats container">
+  <div class="stat reveal" data-reveal>
+    <span class="stat__num" data-count="80" data-suffix="+">0</span>
+    <span class="stat__label">Projecten opgeleverd</span>
+  </div>
+  <div class="stat reveal" data-reveal>
+    <span class="stat__num" data-count="100" data-suffix="%">0</span>
+    <span class="stat__label">Maatwerk, nooit een template</span>
+  </div>
+  <div class="stat reveal" data-reveal>
+    <span class="stat__num" data-count="98" data-suffix="/100">0</span>
+    <span class="stat__label">Gemiddelde snelheidsscore</span>
+  </div>
+  <div class="stat reveal" data-reveal>
+    <span class="stat__num" data-count="7" data-suffix=" dagen">0</span>
+    <span class="stat__label">Gemiddelde doorlooptijd</span>
+  </div>
+</section>
+
+<!-- ===================== DIENSTEN ===================== -->
+<section class="section" id="diensten">
+  <div class="container">
+    <header class="section__head reveal" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__line"></span>Wat we doen</span>
+      <h2 class="section__title">Eén team voor je hele <span class="hl">online verhaal</span></h2>
+      <p class="section__sub">Van eerste schets tot live website. We pakken het hele traject voor je op — duidelijk, persoonlijk en zonder ingewikkeld jargon.</p>
+    </header>
+
+    <div class="cards">
+      <article class="card tilt reveal" data-reveal data-tilt>
+        <span class="card__icon card__icon--violet">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3 9h18M7 13h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <h3>Webdesign</h3>
+        <p>Een fris, eigen ontwerp dat past bij jouw merk. Speels waar het kan, strak waar het moet.</p>
+        <span class="card__shine" aria-hidden="true"></span>
+      </article>
+
+      <article class="card tilt reveal" data-reveal data-tilt>
+        <span class="card__icon card__icon--coral">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Development</h3>
+        <p>Snelle, schone code. Modern, veilig en gebouwd om te schalen met jouw bedrijf mee.</p>
+        <span class="card__shine" aria-hidden="true"></span>
+      </article>
+
+      <article class="card tilt reveal" data-reveal data-tilt>
+        <span class="card__icon card__icon--mint">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M9 13l2 2 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Webshops</h3>
+        <p>Verkopen online? Wij bouwen een webshop die makkelijk werkt — voor jou én je klant.</p>
+        <span class="card__shine" aria-hidden="true"></span>
+      </article>
+
+      <article class="card tilt reveal" data-reveal data-tilt>
+        <span class="card__icon card__icon--amber">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <h3>SEO &amp; vindbaarheid</h3>
+        <p>Mooi is fijn, gevonden worden is beter. We zorgen dat Google je site graag laat zien.</p>
+        <span class="card__shine" aria-hidden="true"></span>
+      </article>
+
+      <article class="card tilt reveal" data-reveal data-tilt>
+        <span class="card__icon card__icon--violet">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 14.5 7.1 17.2l.9-5.5-4-3.9L9.5 7z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>Branding</h3>
+        <p>Logo, kleuren en uitstraling die kloppen. Een merk dat blijft hangen bij je klanten.</p>
+        <span class="card__shine" aria-hidden="true"></span>
+      </article>
+
+      <article class="card tilt reveal" data-reveal data-tilt>
+        <span class="card__icon card__icon--mint">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+        </span>
+        <h3>Onderhoud</h3>
+        <p>Live is niet klaar. We houden je site snel, veilig en up-to-date. Jij hoeft nergens naar om te kijken.</p>
+        <span class="card__shine" aria-hidden="true"></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WERKWIJZE ===================== -->
+<section class="section section--tint" id="werkwijze">
+  <div class="container">
+    <header class="section__head reveal" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__line"></span>Onze werkwijze</span>
+      <h2 class="section__title">Duidelijke afspraken, <span class="hl">stap voor stap</span></h2>
+      <p class="section__sub">Geen vage offertes of onverwachte kosten. Je weet vooraf precies wat je krijgt, wanneer en voor welke prijs.</p>
+    </header>
+
+    <ol class="timeline">
+      <li class="step reveal" data-reveal>
+        <span class="step__num">01</span>
+        <div class="step__body">
+          <h3>Kennismaken &amp; luisteren</h3>
+          <p>We beginnen met een gratis gesprek. Wat wil je bereiken, wie is je klant en wat maakt jou uniek? Geen verkooppraatje — gewoon goed luisteren.</p>
+        </div>
+        <span class="step__icon">☕</span>
+      </li>
+      <li class="step reveal" data-reveal>
+        <span class="step__num">02</span>
+        <div class="step__body">
+          <h3>Offerte op maat</h3>
+          <p>Je krijgt een heldere offerte met een vaste prijs. Wat erin zit staat zwart-op-wit. Akkoord? Dan gaan we aan de slag.</p>
+        </div>
+        <span class="step__icon">📋</span>
+      </li>
+      <li class="step reveal" data-reveal>
+        <span class="step__num">03</span>
+        <div class="step__body">
+          <h3>Ontwerp &amp; bouw</h3>
+          <p>We ontwerpen, jij denkt mee. In duidelijke stappen zie je je website tot leven komen — met ruimte voor feedback.</p>
+        </div>
+        <span class="step__icon">🎨</span>
+      </li>
+      <li class="step reveal" data-reveal>
+        <span class="step__num">04</span>
+        <div class="step__body">
+          <h3>Live &amp; verzorgd</h3>
+          <p>We zetten alles online, testen grondig en leggen je uit hoe het werkt. Daarna blijven we bereikbaar voor onderhoud en vragen.</p>
+        </div>
+        <span class="step__icon">🚀</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== WERK / PORTFOLIO ===================== -->
+<section class="section" id="werk">
+  <div class="container">
+    <header class="section__head reveal" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__line"></span>Ons werk</span>
+      <h2 class="section__title">Een greep uit <span class="hl">recente projecten</span></h2>
+      <p class="section__sub">Elk project is anders, elke aanpak op maat. Beweeg over de kaarten voor een kijkje.</p>
+    </header>
+
+    <div class="work">
+      <article class="work__item reveal" data-reveal style="--accent:#6c5ce7">
+        <div class="work__thumb">
+          <svg class="work__svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="260" fill="#f1efff"/>
+            <circle cx="320" cy="60" r="70" fill="#dcd6ff"/>
+            <rect x="32" y="40" width="150" height="14" rx="7" fill="#bcb2ff"/>
+            <rect x="32" y="66" width="200" height="10" rx="5" fill="#d7d0ff"/>
+            <rect x="32" y="86" width="170" height="10" rx="5" fill="#d7d0ff"/>
+            <rect x="32" y="120" width="90" height="30" rx="15" fill="#6c5ce7"/>
+            <rect x="32" y="178" width="100" height="60" rx="12" fill="#fff"/>
+            <rect x="146" y="178" width="100" height="60" rx="12" fill="#fff"/>
+            <rect x="260" y="178" width="100" height="60" rx="12" fill="#fff"/>
+          </svg>
+          <span class="work__tag">Bakkerij De Korenbloem</span>
+        </div>
+        <div class="work__meta">
+          <h3>Lokale bakker met online bestellen</h3>
+          <p>Webshop &amp; branding</p>
+        </div>
+      </article>
+
+      <article class="work__item reveal" data-reveal style="--accent:#ff7a59">
+        <div class="work__thumb">
+          <svg class="work__svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="260" fill="#fff1ec"/>
+            <path d="M0 200 Q100 150 200 190 T400 170 V260 H0 Z" fill="#ffd5c7"/>
+            <circle cx="80" cy="70" r="34" fill="#ff7a59"/>
+            <rect x="140" y="50" width="180" height="14" rx="7" fill="#ffb59f"/>
+            <rect x="140" y="76" width="130" height="10" rx="5" fill="#ffcab8"/>
+            <rect x="140" y="96" width="150" height="10" rx="5" fill="#ffcab8"/>
+          </svg>
+          <span class="work__tag">FysioFit Hengelo</span>
+        </div>
+        <div class="work__meta">
+          <h3>Praktijksite met online afspraken</h3>
+          <p>Webdesign &amp; development</p>
+        </div>
+      </article>
+
+      <article class="work__item reveal" data-reveal style="--accent:#00b894">
+        <div class="work__thumb">
+          <svg class="work__svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="260" fill="#e8faf3"/>
+            <rect x="40" y="40" width="120" height="180" rx="14" fill="#fff"/>
+            <rect x="180" y="40" width="180" height="85" rx="14" fill="#fff"/>
+            <rect x="180" y="135" width="180" height="85" rx="14" fill="#fff"/>
+            <circle cx="100" cy="90" r="30" fill="#a7f0d6"/>
+            <rect x="60" y="135" width="80" height="10" rx="5" fill="#bdf2dd"/>
+            <rect x="60" y="155" width="60" height="10" rx="5" fill="#bdf2dd"/>
+            <rect x="200" y="62" width="90" height="12" rx="6" fill="#00b894"/>
+          </svg>
+          <span class="work__tag">Groen &amp; Tuin</span>
+        </div>
+        <div class="work__meta">
+          <h3>Hovenier met portfolio &amp; offertes</h3>
+          <p>Webdesign &amp; SEO</p>
+        </div>
+      </article>
+
+      <article class="work__item reveal" data-reveal style="--accent:#f6b93b">
+        <div class="work__thumb">
+          <svg class="work__svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="260" fill="#fff7e6"/>
+            <circle cx="200" cy="130" r="80" fill="#ffe7ad"/>
+            <circle cx="200" cy="130" r="48" fill="#fff"/>
+            <rect x="60" y="40" width="120" height="12" rx="6" fill="#f6b93b"/>
+            <rect x="60" y="210" width="280" height="10" rx="5" fill="#ffe1a0"/>
+            <path d="M180 130l14 14 26-30" stroke="#f6b93b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="work__tag">Studio Noord</span>
+        </div>
+        <div class="work__meta">
+          <h3>Creatief bureau met portfolio</h3>
+          <p>Branding &amp; development</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRIJZEN ===================== -->
+<section class="section section--tint" id="prijzen">
+  <div class="container">
+    <header class="section__head reveal" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__line"></span>Prijzen</span>
+      <h2 class="section__title">Altijd een prijs <span class="hl">op maat</span></h2>
+      <p class="section__sub">Geen one-size-fits-all pakketten. Je betaalt voor wat je nodig hebt — niet meer, niet minder. Hieronder een indicatie om je op weg te helpen.</p>
+    </header>
+
+    <div class="pricing">
+      <article class="price reveal" data-reveal>
+        <span class="price__badge">Starter</span>
+        <h3>One-page website</h3>
+        <p class="price__from">vanaf <strong>€ 650</strong></p>
+        <ul class="price__list">
+          <li>Eén krachtige pagina</li>
+          <li>Eigen ontwerp op maat</li>
+          <li>Mobiel &amp; razendsnel</li>
+          <li>Vindbaar in Google</li>
+        </ul>
+        <a href="#contact" class="btn btn--ghost price__btn">Vraag prijs op</a>
+      </article>
+
+      <article class="price price--featured reveal" data-reveal>
+        <span class="price__ribbon">Meest gekozen</span>
+        <span class="price__badge">Business</span>
+        <h3>Complete website</h3>
+        <p class="price__from">vanaf <strong>€ 1.450</strong></p>
+        <ul class="price__list">
+          <li>Meerdere pagina's</li>
+          <li>Volledig maatwerk-ontwerp</li>
+          <li>CMS — zelf aanpassen</li>
+          <li>SEO &amp; analytics</li>
+          <li>Persoonlijke begeleiding</li>
+        </ul>
+        <a href="#contact" class="btn btn--primary price__btn">Vraag prijs op</a>
+      </article>
+
+      <article class="price reveal" data-reveal>
+        <span class="price__badge">Webshop</span>
+        <h3>Online verkopen</h3>
+        <p class="price__from">vanaf <strong>€ 2.400</strong></p>
+        <ul class="price__list">
+          <li>Volledige webshop</li>
+          <li>Betalen via iDEAL &amp; meer</li>
+          <li>Voorraad &amp; orders</li>
+          <li>Koppeling met bezorging</li>
+        </ul>
+        <a href="#contact" class="btn btn--ghost price__btn">Vraag prijs op</a>
+      </article>
+    </div>
+
+    <p class="price__note reveal" data-reveal>
+      💬 Bedragen zijn een indicatie. Na een kort gesprek krijg je een <strong>vaste offerte</strong> die past bij jouw plannen en budget.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== OVER ONS ===================== -->
+<section class="section" id="over">
+  <div class="container over">
+    <div class="over__art reveal" data-reveal>
+      <div class="over__card tilt" data-tilt>
+        <svg viewBox="0 0 360 320" width="100%" aria-hidden="true">
+          <defs><linearGradient id="map" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef0ff"/><stop offset="1" stop-color="#f6efff"/></linearGradient></defs>
+          <rect width="360" height="320" rx="22" fill="url(#map)"/>
+          <path d="M40 90 H320 M40 150 H320 M40 210 H320 M110 40 V280 M200 40 V280 M270 40 V280" stroke="#dcd9f5" stroke-width="2"/>
+          <path d="M60 250 Q130 120 230 170 T320 110" stroke="#6c5ce7" stroke-width="3" fill="none" stroke-dasharray="6 8" stroke-linecap="round"/>
+          <g class="over__pin">
+            <circle cx="200" cy="150" r="40" fill="#6c5ce7" opacity="0.14"/>
+            <path d="M200 110c-16 0-28 12-28 28 0 20 28 44 28 44s28-24 28-44c0-16-12-28-28-28z" fill="#6c5ce7"/>
+            <circle cx="200" cy="138" r="11" fill="#fff"/>
+          </g>
+          <text x="200" y="232" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="20" fill="#3a3470">Hengelo (OV)</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="over__copy reveal" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__line"></span>Over ons</span>
+      <h2 class="section__title">Een vast gezicht uit <span class="hl">Hengelo</span></h2>
+      <p>VecomProjects is geen anonieme webfabriek. We zitten gewoon in Hengelo, denken graag mee en zijn makkelijk te bereiken. Korte lijnen, duidelijke taal en oprechte aandacht voor jouw bedrijf.</p>
+      <p>Of je nu net begint of toe bent aan een frisse nieuwe site: we maken iets waar je trots op bent — en waar je klanten blij van worden.</p>
+
+      <ul class="over__points">
+        <li><span class="over__check">✓</span> Eén aanspreekpunt van begin tot eind</li>
+        <li><span class="over__check">✓</span> Heldere afspraken, vaste prijs</li>
+        <li><span class="over__check">✓</span> Lokaal betrokken, persoonlijk contact</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIAL ===================== -->
+<section class="section section--quote">
+  <div class="container">
+    <figure class="quote reveal" data-reveal>
+      <span class="quote__mark" aria-hidden="true">“</span>
+      <blockquote>VecomProjects luisterde echt naar wat we wilden. De afspraken waren glashelder, de prijs precies zoals beloofd en de site ziet er fantastisch uit. Klanten reageren er continu op.</blockquote>
+      <figcaption>
+        <span class="quote__avatar">L</span>
+        <span><strong>Linda Veldman</strong><br>Eigenaar, FysioFit Hengelo</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== CONTACT / CTA ===================== -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact reveal" data-reveal>
+      <div class="contact__decor" aria-hidden="true">
+        <span class="blob blob--c1"></span>
+        <span class="blob blob--c2"></span>
+      </div>
+
+      <div class="contact__copy">
+        <span class="eyebrow eyebrow--light"><span class="eyebrow__line"></span>Aan de slag</span>
+        <h2>Klaar voor een website waar je <span class="hl hl--light">trots</span> op bent?</h2>
+        <p>Vertel ons kort over je plannen. Je krijgt binnen één werkdag een reactie en een vrijblijvend voorstel op maat. Geen verplichtingen, gewoon een goed gesprek.</p>
+        <ul class="contact__info">
+          <li><span>📍</span> Hengelo, Overijssel</li>
+          <li><span>✉️</span> hallo@vecomprojects.nl</li>
+          <li><span>⏱️</span> Reactie binnen 1 werkdag</li>
+        </ul>
+      </div>
+
+      <form class="contact__form" id="contactForm" novalidate>
+        <div class="field">
+          <input type="text" id="name" name="name" required placeholder=" " />
+          <label for="name">Je naam</label>
+        </div>
+        <div class="field">
+          <input type="email" id="email" name="email" required placeholder=" " />
+          <label for="email">E-mailadres</label>
+        </div>
+        <div class="field">
+          <input type="text" id="company" name="company" placeholder=" " />
+          <label for="company">Bedrijf (optioneel)</label>
+        </div>
+        <div class="field">
+          <textarea id="message" name="message" rows="4" required placeholder=" "></textarea>
+          <label for="message">Waar kunnen we mee helpen?</label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg btn--block magnetic">
+          <span>Verstuur aanvraag</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="form__note" id="formNote" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="#top" class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="9" fill="url(#brandg2)"/><path d="M8.5 9.5l7.5 14 7.5-14" stroke="white" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="brandg2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6c5ce7"/><stop offset="1" stop-color="#8e7bff"/></linearGradient></defs></svg>
+        </span>
+        <span class="brand__name">Vecom<span>Projects</span></span>
+      </a>
+      <p>Frisse, snelle websites voor ondernemers. Gemaakt met aandacht in Hengelo.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>Diensten</h4>
+      <a href="#diensten">Webdesign</a>
+      <a href="#diensten">Development</a>
+      <a href="#diensten">Webshops</a>
+      <a href="#diensten">SEO</a>
+    </div>
+    <div class="footer__col">
+      <h4>Bedrijf</h4>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#werk">Ons werk</a>
+      <a href="#prijzen">Prijzen</a>
+      <a href="#over">Over ons</a>
+    </div>
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <a href="mailto:hallo@vecomprojects.nl">hallo@vecomprojects.nl</a>
+      <a href="#contact">Offerte aanvragen</a>
+      <span class="footer__loc">Hengelo (OV), Nederland</span>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© <span id="year"></span> VecomProjects — Alle rechten voorbehouden.</span>
+    <span class="footer__made">Met <span class="heart">♥</span> gemaakt in Twente</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
