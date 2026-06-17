@@ -1,789 +1,1470 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vecomprojects — Websites die werken voor jou | Hengelo</title>
-<meta name="description" content="Vecomprojects bouwt razendsnelle, op maat gemaakte websites voor ondernemers. Gevestigd in Hengelo. Prijs op maat, duidelijke afspraken.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#1b1e2b;
-  --bg-soft:#222636;
-  --bg-card:#262b3f;
-  --bg-deep:#161927;
-  --line:rgba(255,255,255,.08);
-  --text:#eef0f8;
-  --muted:#a7adc4;
-  --cyan:#22d3ee;
-  --pink:#f472b6;
-  --violet:#a78bfa;
-  --amber:#fbbf24;
-  --radius:20px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Nunito',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.65;
-  overflow-x:hidden;
-}
-h1,h2,h3,h4{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.15}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-::selection{background:var(--cyan);color:#06262c}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-#loader{
-  position:fixed;inset:0;background:var(--bg-deep);z-index:1000;
-  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;
-  transition:opacity .6s ease,visibility .6s;
-}
-#loader.done{opacity:0;visibility:hidden}
-.loader-logo{font-family:'Fredoka';font-size:1.8rem;font-weight:700}
-.loader-logo span{color:var(--cyan)}
-.loader-bar{width:160px;height:4px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
-.loader-bar::after{content:'';display:block;height:100%;width:40%;border-radius:99px;
-  background:linear-gradient(90deg,var(--cyan),var(--pink));animation:loadslide 1s ease-in-out infinite}
-@keyframes loadslide{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}
+  <!-- SEO -->
+  <title>Vecomprojects | Websites op maat voor heel Nederland — Hengelo, Twente</title>
+  <meta name="description" content="Vecomprojects bouwt websites op maat voor particulieren en ondernemers. Nuchtere Twentse aanpak, eerlijke prijs, duidelijke afspraken. Actief in heel Nederland.">
+  <meta name="keywords" content="website laten maken, webdesign Hengelo, website op maat, webbureau Twente, website particulier, website ondernemer, SEO, webshop, prijs op maat">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Vecomprojects">
+  <link rel="canonical" href="https://www.vecomprojects.nl/">
+  <meta name="geo.region" content="NL-OV">
+  <meta name="geo.placename" content="Hengelo">
 
-#glow{
-  position:fixed;width:500px;height:500px;border-radius:50%;pointer-events:none;z-index:0;
-  background:radial-gradient(circle,rgba(34,211,238,.07),transparent 60%);
-  transform:translate(-50%,-50%);transition:opacity .3s;
-}
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.vecomprojects.nl/">
+  <meta property="og:title" content="Vecomprojects — Websites op maat | Hengelo">
+  <meta property="og:description" content="Nuchtere Twentse aanpak. Websites op maat voor particulieren en ondernemers in heel Nederland. Eerlijke prijs, duidelijke afspraken.">
+  <meta property="og:image" content="https://www.vecomprojects.nl/og-image.jpg">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Vecomprojects">
 
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:0}
-.blob-1{width:480px;height:480px;background:#3b2f63;top:-120px;left:-120px;animation:drift 18s ease-in-out infinite}
-.blob-2{width:380px;height:380px;background:#173d4a;top:30%;right:-140px;animation:drift 22s ease-in-out infinite reverse}
-.blob-3{width:300px;height:300px;background:#4a2440;bottom:-80px;left:35%;animation:drift 26s ease-in-out infinite}
-@keyframes drift{
-  0%,100%{transform:translate(0,0) scale(1)}
-  33%{transform:translate(40px,-50px) scale(1.1)}
-  66%{transform:translate(-30px,40px) scale(.95)}
-}
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vecomprojects — Websites op maat">
+  <meta name="twitter:description" content="Nuchtere Twentse aanpak. Websites op maat voor heel Nederland.">
 
-nav{
-  position:fixed;top:16px;left:16px;right:16px;z-index:100;
-  max-width:1120px;margin:0 auto;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 26px;border-radius:99px;
-  background:rgba(27,30,43,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--line);
-  transition:transform .4s ease,box-shadow .4s ease;
-}
-nav.scrolled{box-shadow:0 10px 40px rgba(0,0,0,.4)}
-.logo{font-family:'Fredoka';font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:10px;cursor:pointer}
-.logo-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--cyan),var(--violet));
-  animation:logospin 8s linear infinite}
-.logo-mark svg{width:18px;height:18px;animation:logospin 8s linear infinite reverse}
-@keyframes logospin{0%{border-radius:10px;transform:rotate(0)}50%{border-radius:50%}100%{border-radius:10px;transform:rotate(360deg)}}
-.logo span{color:var(--cyan)}
-.nav-links{display:flex;gap:6px;align-items:center}
-.nav-links a{
-  padding:8px 16px;border-radius:99px;font-weight:600;font-size:.95rem;color:var(--muted);
-  transition:color .2s,background .2s;
-}
-.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
-.btn{
-  display:inline-flex;align-items:center;gap:10px;cursor:pointer;
-  padding:12px 26px;border-radius:99px;font-weight:700;font-family:'Nunito';font-size:1rem;
-  border:none;position:relative;overflow:hidden;
-  background:linear-gradient(135deg,var(--cyan),#0ea5e9);color:#05242b;
-  transition:transform .25s ease,box-shadow .25s ease;
-}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(34,211,238,.35)}
-.btn:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.btn-nav{padding:10px 20px;font-size:.92rem}
-.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
-.btn-ghost:hover{box-shadow:none;border-color:var(--cyan);color:var(--cyan)}
-.hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px}
-.hamburger svg{width:26px;height:26px;stroke:var(--text)}
-
-header{
-  position:relative;min-height:100vh;display:flex;align-items:center;
-  padding:140px 24px 80px;overflow:hidden;
-}
-.hero-inner{max-width:1120px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative;z-index:2}
-.badge{
-  display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;
-  background:rgba(244,114,182,.12);border:1px solid rgba(244,114,182,.3);
-  color:var(--pink);font-weight:700;font-size:.85rem;margin-bottom:24px;
-}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,114,182,.5)}50%{box-shadow:0 0 0 8px rgba(244,114,182,0)}}
-h1{font-size:clamp(2.6rem,5.5vw,4.2rem);margin-bottom:22px}
-.gradient-text{
-  background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink),var(--cyan));
-  background-size:300% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:gradientmove 6s linear infinite;
-}
-@keyframes gradientmove{to{background-position:300% 0}}
-.typed-wrap{display:inline-block;min-width:1ch}
-.caret{display:inline-block;width:3px;height:.9em;background:var(--cyan);margin-left:4px;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.hero-sub{font-size:1.15rem;color:var(--muted);max-width:480px;margin-bottom:36px}
-.hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px}
-.hero-trust{display:flex;gap:28px;flex-wrap:wrap}
-.trust-item{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.92rem;font-weight:600}
-.trust-item svg{width:18px;height:18px;stroke:var(--cyan);flex-shrink:0}
-
-.hero-visual{position:relative}
-.browser{
-  background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);
-  box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;
-  animation:floaty 6s ease-in-out infinite;
-}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1deg)}}
-.browser-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--bg-soft)}
-.browser-bar .dot{width:11px;height:11px;border-radius:50%}
-.browser-bar .dot:nth-child(1){background:#f87171}
-.browser-bar .dot:nth-child(2){background:var(--amber)}
-.browser-bar .dot:nth-child(3){background:#34d399}
-.browser-url{flex:1;margin-left:10px;background:var(--bg);border-radius:8px;padding:5px 14px;font-size:.78rem;color:var(--muted)}
-.browser-body{padding:24px;display:grid;gap:14px}
-.sk{border-radius:10px;background:linear-gradient(110deg,var(--bg-soft) 30%,#2e3450 45%,var(--bg-soft) 60%);background-size:200% 100%;animation:shimmer 2.4s linear infinite}
-@keyframes shimmer{to{background-position:-200% 0}}
-.sk-hero{height:90px;background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(167,139,250,.25));display:grid;place-items:center;animation:none}
-.sk-hero span{font-family:'Fredoka';font-weight:600;color:var(--text);opacity:.9}
-.sk-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.sk-card{height:64px}
-.sk-line{height:14px;width:70%}
-.sk-line.short{width:45%}
-.float-chip{
-  position:absolute;display:flex;align-items:center;gap:10px;
-  background:var(--bg-card);border:1px solid var(--line);border-radius:14px;
-  padding:12px 18px;font-weight:700;font-size:.88rem;box-shadow:0 16px 40px rgba(0,0,0,.4);
-}
-.float-chip svg{width:20px;height:20px}
-.chip-1{top:-22px;right:-14px;animation:floaty 5s ease-in-out infinite .5s}
-.chip-1 svg{stroke:var(--amber)}
-.chip-2{bottom:-20px;left:-18px;animation:floaty 7s ease-in-out infinite 1s}
-.chip-2 svg{stroke:var(--cyan)}
-
-.marquee{
-  position:relative;z-index:2;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:var(--bg-deep);padding:20px 0;overflow:hidden;
-}
-.marquee-track{display:flex;gap:48px;width:max-content;animation:marquee 28s linear infinite}
-.marquee-track span{font-family:'Fredoka';font-weight:500;font-size:1.05rem;color:var(--muted);display:flex;align-items:center;gap:48px;white-space:nowrap}
-.marquee-track .star{color:var(--cyan)}
-@keyframes marquee{to{transform:translateX(-50%)}}
-
-section{position:relative;padding:110px 24px;z-index:2}
-.container{max-width:1120px;margin:0 auto}
-.section-head{text-align:center;max-width:620px;margin:0 auto 64px}
-.eyebrow{
-  display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--cyan);margin-bottom:14px;
-}
-.section-head h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:16px}
-.section-head p{color:var(--muted);font-size:1.08rem}
-
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s cubic-bezier(.21,.6,.35,1)}
-.reveal.in{opacity:1;transform:none}
-.reveal[data-d="1"]{transition-delay:.1s}
-.reveal[data-d="2"]{transition-delay:.2s}
-.reveal[data-d="3"]{transition-delay:.3s}
-.reveal[data-d="4"]{transition-delay:.4s}
-
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.bento-card{
-  background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:34px;position:relative;overflow:hidden;cursor:pointer;
-  transition:border-color .3s,box-shadow .3s,transform .3s;
-}
-.bento-card:hover{border-color:rgba(34,211,238,.4);transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.35)}
-.bento-card::before{
-  content:'';position:absolute;inset:0;opacity:0;transition:opacity .4s;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.09),transparent 45%);
-}
-.bento-card:hover::before{opacity:1}
-.bento-wide{grid-column:span 2}
-.icon-box{
-  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;
-  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
-}
-.bento-card:hover .icon-box{transform:rotate(-8deg) scale(1.12)}
-.icon-box svg{width:26px;height:26px}
-.ib-cyan{background:rgba(34,211,238,.14)}.ib-cyan svg{stroke:var(--cyan)}
-.ib-pink{background:rgba(244,114,182,.14)}.ib-pink svg{stroke:var(--pink)}
-.ib-violet{background:rgba(167,139,250,.14)}.ib-violet svg{stroke:var(--violet)}
-.ib-amber{background:rgba(251,191,36,.14)}.ib-amber svg{stroke:var(--amber)}
-.bento-card h3{font-size:1.3rem;margin-bottom:10px}
-.bento-card p{color:var(--muted);font-size:.98rem}
-.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.tag{font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted)}
-
-.process{background:var(--bg-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
-.step{
-  position:relative;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:32px 26px;transition:transform .3s,border-color .3s;
-}
-.step:hover{transform:translateY(-6px);border-color:rgba(244,114,182,.4)}
-.step-num{
-  font-family:'Fredoka';font-weight:700;font-size:2.6rem;line-height:1;margin-bottom:18px;
-  background:linear-gradient(135deg,var(--cyan),var(--pink));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.step h3{font-size:1.15rem;margin-bottom:10px}
-.step p{color:var(--muted);font-size:.95rem}
-.step::after{
-  content:'';position:absolute;top:50%;right:-20px;width:20px;height:2px;
-  background:linear-gradient(90deg,var(--line),transparent);
-}
-.step:last-child::after{display:none}
-
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
-.stat h3{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700}
-.stat h3 span.unit{color:var(--cyan)}
-.stat p{color:var(--muted);font-weight:600}
-
-.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.work-card{
-  position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer;
-  border:1px solid var(--line);aspect-ratio:16/10;background:var(--bg-card);
-}
-.work-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.21,.6,.35,1);filter:saturate(.85) brightness(.85)}
-.work-card:hover img{transform:scale(1.06);filter:saturate(1) brightness(.95)}
-.work-overlay{
-  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;
-  background:linear-gradient(to top,rgba(22,25,39,.92) 10%,transparent 60%);
-}
-.work-overlay h3{font-size:1.35rem;margin-bottom:6px}
-.work-overlay p{color:var(--muted);font-size:.92rem}
-.work-arrow{
-  position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;
-  background:rgba(34,211,238,.9);display:grid;place-items:center;
-  transform:translateY(-8px);opacity:0;transition:.35s ease;
-}
-.work-card:hover .work-arrow{transform:none;opacity:1}
-.work-arrow svg{width:20px;height:20px;stroke:#05242b}
-
-.price-wrap{
-  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
-  background:var(--bg-card);border:1px solid var(--line);border-radius:28px;padding:56px;
-  position:relative;overflow:hidden;
-}
-.price-wrap::before{
-  content:'';position:absolute;width:400px;height:400px;border-radius:50%;
-  background:radial-gradient(circle,rgba(167,139,250,.16),transparent 65%);
-  top:-150px;right:-100px;pointer-events:none;
-}
-.price-wrap h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:18px}
-.price-wrap > div > p{color:var(--muted);margin-bottom:28px}
-.check-list{list-style:none;display:grid;gap:16px}
-.check-list li{display:flex;gap:14px;align-items:flex-start;font-weight:600}
-.check-list svg{width:22px;height:22px;stroke:var(--cyan);flex-shrink:0;margin-top:2px}
-.check-list small{display:block;color:var(--muted);font-weight:500}
-
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.quote{
-  background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;
-  display:flex;flex-direction:column;gap:18px;transition:transform .3s,border-color .3s;
-}
-.quote:hover{transform:translateY(-6px);border-color:rgba(251,191,36,.35)}
-.starsrow{display:flex;gap:4px}
-.starsrow svg{width:18px;height:18px;fill:var(--amber)}
-.quote p{color:var(--muted);font-size:.98rem;flex:1}
-.quote-who{display:flex;align-items:center;gap:14px}
-.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:'Fredoka';font-weight:600;color:#05242b}
-.av-1{background:linear-gradient(135deg,var(--cyan),#34d399)}
-.av-2{background:linear-gradient(135deg,var(--pink),var(--amber))}
-.av-3{background:linear-gradient(135deg,var(--violet),var(--cyan))}
-.quote-who strong{display:block;font-family:'Fredoka';font-weight:500}
-.quote-who small{color:var(--muted)}
-
-.faq{max-width:720px;margin:0 auto}
-details{
-  background:var(--bg-card);border:1px solid var(--line);border-radius:16px;
-  margin-bottom:14px;overflow:hidden;transition:border-color .3s;
-}
-details[open]{border-color:rgba(34,211,238,.35)}
-summary{
-  list-style:none;cursor:pointer;padding:22px 26px;font-family:'Fredoka';font-weight:500;font-size:1.08rem;
-  display:flex;justify-content:space-between;align-items:center;gap:16px;
-}
-summary::-webkit-details-marker{display:none}
-summary svg{width:20px;height:20px;stroke:var(--cyan);transition:transform .3s;flex-shrink:0}
-details[open] summary svg{transform:rotate(45deg)}
-details .faq-body{padding:0 26px 24px;color:var(--muted)}
-
-.cta-box{
-  text-align:center;background:linear-gradient(135deg,#203044,#2c2350);
-  border:1px solid var(--line);border-radius:28px;padding:80px 32px;position:relative;overflow:hidden;
-}
-.cta-box::before,.cta-box::after{
-  content:'';position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;
-}
-.cta-box::before{width:300px;height:300px;background:rgba(34,211,238,.25);top:-120px;left:-80px}
-.cta-box::after{width:300px;height:300px;background:rgba(244,114,182,.22);bottom:-120px;right:-80px}
-.cta-box h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:18px;position:relative;z-index:1}
-.cta-box p{color:var(--muted);max-width:480px;margin:0 auto 36px;position:relative;z-index:1}
-.cta-box .btn{position:relative;z-index:1}
-
-footer{border-top:1px solid var(--line);background:var(--bg-deep);padding:64px 24px 32px;position:relative;z-index:2}
-.foot-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px}
-.foot-grid p{color:var(--muted);font-size:.95rem;max-width:320px;margin-top:14px}
-.foot-grid h4{font-size:1.02rem;margin-bottom:18px}
-.foot-grid ul{list-style:none;display:grid;gap:12px}
-.foot-grid ul a{color:var(--muted);font-size:.95rem;transition:color .2s}
-.foot-grid ul a:hover{color:var(--cyan)}
-.foot-loc{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.95rem}
-.foot-loc svg{width:18px;height:18px;stroke:var(--pink)}
-.foot-bottom{max-width:1120px;margin:0 auto;padding-top:28px;border-top:1px solid var(--line);
-  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
-
-@media(max-width:1023px){
-  .bento{grid-template-columns:1fr 1fr}
-  .bento-wide{grid-column:span 2}
-  .steps{grid-template-columns:1fr 1fr}
-  .step::after{display:none}
-  .quotes{grid-template-columns:1fr}
-  .price-wrap{grid-template-columns:1fr;padding:40px}
-}
-@media(max-width:767px){
-  .nav-links{
-    position:absolute;top:calc(100% + 12px);left:0;right:0;
-    flex-direction:column;align-items:stretch;padding:18px;gap:6px;
-    background:rgba(27,30,43,.97);backdrop-filter:blur(16px);
-    border:1px solid var(--line);border-radius:24px;
-    opacity:0;visibility:hidden;transform:translateY(-8px);transition:.3s ease;
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://www.vecomprojects.nl/#business",
+        "name": "Vecomprojects",
+        "description": "Webbureau in Hengelo dat websites op maat bouwt voor particulieren en ondernemers in heel Nederland.",
+        "url": "https://www.vecomprojects.nl/",
+        "telephone": "",
+        "email": "info@vecomprojects.nl",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Hengelo",
+          "addressRegion": "Overijssel",
+          "addressCountry": "NL"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Nederland"
+        },
+        "serviceType": ["Webdesign", "Webshop", "SEO", "Website onderhoud"],
+        "priceRange": "€€"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.vecomprojects.nl/#website",
+        "url": "https://www.vecomprojects.nl/",
+        "name": "Vecomprojects",
+        "inLanguage": "nl-NL"
+      }
+    ]
   }
-  .nav-links.open{opacity:1;visibility:visible;transform:none}
-  .nav-links a{text-align:center;padding:13px}
-  .hamburger{display:block}
-  .btn-nav{display:none}
-  .hero-inner{grid-template-columns:1fr;gap:48px}
-  .hero-visual{max-width:480px}
-  .bento{grid-template-columns:1fr}
-  .bento-wide{grid-column:auto}
-  .steps{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr;gap:32px}
-  .work-grid{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr;gap:36px}
-  section{padding:80px 20px}
-  #glow{display:none}
-}
+  </script>
 
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none}
-}
-</style>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --bg: #18191f;
+      --bg-soft: #1e2028;
+      --bg-card: #23252e;
+      --bg-deep: #13141a;
+      --border: rgba(255,255,255,.07);
+      --text: #f0f0f4;
+      --muted: #8b8fa8;
+      --orange: #f97316;
+      --orange-dim: rgba(249,115,22,.12);
+      --teal: #14b8a6;
+      --teal-dim: rgba(20,184,166,.12);
+      --r: 16px;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; cursor: none; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; }
+    ::selection { background: var(--orange); color: #fff; }
+
+    /* ===== SCROLL PROGRESS ===== */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--orange), var(--teal));
+      z-index: 999; transition: width .1s linear;
+    }
+
+    /* ===== CUSTOM CURSOR ===== */
+    #cur-dot, #cur-ring {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%); transition: opacity .3s;
+    }
+    #cur-dot {
+      width: 8px; height: 8px; background: var(--orange);
+      transition: transform .1s, background .2s;
+    }
+    #cur-ring {
+      width: 36px; height: 36px; border: 1.5px solid rgba(249,115,22,.5);
+      transition: transform .18s cubic-bezier(.21,.6,.35,1), width .25s, height .25s, border-color .25s;
+    }
+    body.cursor-hover #cur-dot { transform: translate(-50%,-50%) scale(2.5); background: var(--teal); }
+    body.cursor-hover #cur-ring { width: 56px; height: 56px; border-color: var(--teal); }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 14px; left: 14px; right: 14px; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 24px; border-radius: 99px;
+      background: rgba(24,25,31,.7); backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      max-width: 1180px; margin-inline: auto;
+      transition: box-shadow .3s, padding .3s;
+    }
+    nav.solid { box-shadow: 0 8px 40px rgba(0,0,0,.5); }
+    .nav-logo {
+      display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.1rem;
+    }
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), #fb923c);
+      display: grid; place-items: center; flex-shrink: 0;
+      animation: logobrethe 4s ease-in-out infinite;
+    }
+    .logo-icon svg { width: 18px; height: 18px; stroke: #fff; }
+    @keyframes logobrethe { 0%,100%{border-radius:10px} 50%{border-radius:50%} }
+    .logo-txt { letter-spacing: -.02em; }
+    .logo-txt span { color: var(--orange); }
+    .nav-links { display: flex; gap: 4px; align-items: center; }
+    .nav-links a {
+      padding: 8px 15px; border-radius: 99px; font-size: .9rem; font-weight: 600; color: var(--muted);
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,.06); }
+    .nav-cta {
+      background: var(--orange); color: #fff; padding: 10px 22px; border-radius: 99px;
+      font-weight: 700; font-size: .9rem; cursor: pointer; border: none;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(249,115,22,.4); }
+    .nav-cta:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+    .hamburger svg { stroke: var(--text); width: 24px; height: 24px; }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center;
+      padding: 130px 24px 80px; overflow: hidden;
+    }
+    #particles-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    .hero-glow {
+      position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(249,115,22,.12), transparent 65%);
+      top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2; max-width: 760px; margin: 0 auto; text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--orange-dim); border: 1px solid rgba(249,115,22,.3);
+      color: var(--orange); font-weight: 700; font-size: .8rem; letter-spacing: .06em;
+      text-transform: uppercase; padding: 7px 16px; border-radius: 99px; margin-bottom: 28px;
+    }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.5)} 50%{box-shadow:0 0 0 8px rgba(249,115,22,0)} }
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4.4rem); font-weight: 800; line-height: 1.1;
+      letter-spacing: -.03em; margin-bottom: 24px;
+    }
+    .scramble-word { display: inline-block; }
+    .highlight-txt {
+      background: linear-gradient(90deg, var(--orange), #fb923c, var(--teal), var(--orange));
+      background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: gradshift 6s linear infinite;
+    }
+    @keyframes gradshift { to { background-position: 300% 0; } }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 540px; margin: 0 auto 40px;
+      line-height: 1.75;
+    }
+    .hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 30px;
+      background: var(--orange); color: #fff; border-radius: 99px; font-weight: 700;
+      font-size: 1rem; border: none; cursor: pointer; position: relative; overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(249,115,22,.45); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 30px;
+      background: transparent; color: var(--text); border-radius: 99px; font-weight: 700;
+      font-size: 1rem; border: 1.5px solid var(--border); cursor: pointer;
+      transition: border-color .25s, color .25s;
+    }
+    .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+    .btn-primary:focus-visible, .btn-secondary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .hero-trust { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: .88rem; font-weight: 600; }
+    .trust-item svg { width: 16px; height: 16px; stroke: var(--teal); flex-shrink: 0; }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--muted); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+      z-index: 2; animation: bouncey 2s ease-in-out infinite;
+    }
+    .scroll-hint svg { width: 20px; height: 20px; stroke: var(--muted); }
+    @keyframes bouncey { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ===== TICKER ===== */
+    .ticker {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--bg-deep); padding: 16px 0; overflow: hidden; position: relative; z-index: 2;
+    }
+    .ticker-track { display: flex; width: max-content; gap: 0; animation: tickerroll 30s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item {
+      display: flex; align-items: center; gap: 10px; padding: 0 36px;
+      font-size: .92rem; font-weight: 600; color: var(--muted); white-space: nowrap;
+      border-right: 1px solid var(--border);
+    }
+    .ticker-item svg { width: 16px; height: 16px; stroke: var(--orange); flex-shrink: 0; }
+    @keyframes tickerroll { to { transform: translateX(-50%); } }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 100px 24px; position: relative; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block; font-weight: 700; font-size: .75rem; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 14px;
+    }
+    .section-title { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; margin-bottom: 16px; }
+    .section-sub { color: var(--muted); font-size: 1.05rem; max-width: 520px; line-height: 1.75; }
+    .section-head { margin-bottom: 60px; }
+    .section-head.center { text-align: center; }
+    .section-head.center .section-sub { margin: 0 auto; }
+
+    /* reveal */
+    .rv { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s cubic-bezier(.21,.6,.35,1); }
+    .rv.vis { opacity: 1; transform: none; }
+    .rv[data-d="1"] { transition-delay: .1s; }
+    .rv[data-d="2"] { transition-delay: .2s; }
+    .rv[data-d="3"] { transition-delay: .3s; }
+    .rv[data-d="4"] { transition-delay: .4s; }
+    .rv[data-d="5"] { transition-delay: .5s; }
+
+    /* ===== ABOUT / TWENTE ===== */
+    #about { background: var(--bg-soft); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-visual { position: relative; }
+    .about-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 32px; position: relative; overflow: hidden;
+    }
+    .about-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--teal));
+    }
+    .about-quote { font-size: 1.4rem; font-weight: 800; line-height: 1.4; margin-bottom: 20px; letter-spacing: -.02em; }
+    .about-quote span { color: var(--orange); }
+    .about-loc {
+      display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .9rem; font-weight: 600;
+    }
+    .about-loc svg { width: 16px; height: 16px; stroke: var(--orange); }
+    .float-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    .fstat {
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; text-align: center;
+    }
+    .fstat .num { font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--orange); letter-spacing: -.04em; }
+    .fstat .lbl { font-size: .82rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+    .about-text h2 { margin-bottom: 20px; }
+    .about-text p { color: var(--muted); margin-bottom: 16px; line-height: 1.75; }
+    .twente-list { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+    .twente-item { display: flex; align-items: flex-start; gap: 14px; }
+    .twente-item .icon-sq {
+      width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px;
+      display: grid; place-items: center; background: var(--orange-dim);
+    }
+    .twente-item .icon-sq svg { width: 20px; height: 20px; stroke: var(--orange); }
+    .twente-item strong { display: block; font-weight: 700; margin-bottom: 2px; }
+    .twente-item span { color: var(--muted); font-size: .9rem; }
+
+    /* ===== DIENSTEN ===== */
+    .diensten-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .dienst-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 32px; cursor: pointer; position: relative; overflow: hidden;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .dienst-card:hover { border-color: rgba(249,115,22,.4); transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+    .dienst-card::after {
+      content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .4s;
+      background: radial-gradient(400px circle at var(--cx,50%) var(--cy,50%), rgba(249,115,22,.07), transparent 50%);
+    }
+    .dienst-card:hover::after { opacity: 1; }
+    .dienst-num { font-size: .75rem; font-weight: 700; color: var(--orange); letter-spacing: .12em; margin-bottom: 20px; }
+    .dienst-icon {
+      width: 50px; height: 50px; border-radius: 14px; background: var(--orange-dim);
+      display: grid; place-items: center; margin-bottom: 18px;
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .dienst-card:hover .dienst-icon { transform: rotate(-8deg) scale(1.1); }
+    .dienst-icon svg { width: 24px; height: 24px; stroke: var(--orange); }
+    .dienst-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -.01em; }
+    .dienst-card p { color: var(--muted); font-size: .92rem; line-height: 1.7; }
+    .dienst-card.featured {
+      grid-column: span 2; background: linear-gradient(135deg, rgba(249,115,22,.08), rgba(20,184,166,.06));
+      border-color: rgba(249,115,22,.2);
+    }
+
+    /* ===== WERKWIJZE ===== */
+    #werkwijze { background: var(--bg-soft); }
+    .steps-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+    .steps-track::before {
+      content: ''; position: absolute; top: 42px; left: 12%; right: 12%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--orange), var(--teal), transparent);
+    }
+    .step-item { padding: 0 16px; text-align: center; }
+    .step-circle {
+      width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 24px;
+      background: var(--bg-card); border: 2px solid var(--border);
+      display: grid; place-items: center; position: relative; z-index: 1;
+      transition: border-color .3s, transform .3s;
+    }
+    .step-item:hover .step-circle { border-color: var(--orange); transform: scale(1.08); }
+    .step-num-big { font-size: 1.6rem; font-weight: 800; color: var(--orange); letter-spacing: -.04em; }
+    .step-item h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+    .step-item p { color: var(--muted); font-size: .88rem; line-height: 1.7; }
+
+    /* ===== STATS ===== */
+    #stats { background: var(--bg-deep); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .stat-item {
+      padding: 48px 32px; text-align: center; border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+    .stat-num .cnt { color: var(--orange); }
+    .stat-num .unit { font-size: .65em; color: var(--teal); }
+    .stat-lbl { color: var(--muted); font-size: .88rem; font-weight: 600; margin-top: 8px; }
+
+    /* ===== WERK ===== */
+    .werk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .werk-card {
+      border-radius: var(--r); overflow: hidden; position: relative;
+      aspect-ratio: 16/10; cursor: pointer; background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .werk-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .7s cubic-bezier(.21,.6,.35,1), filter .4s;
+      filter: brightness(.75) saturate(.8);
+    }
+    .werk-card:hover img { transform: scale(1.06); filter: brightness(.9) saturate(1); }
+    .werk-info {
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 28px; background: linear-gradient(to top, rgba(19,20,26,.95) 15%, transparent 60%);
+    }
+    .werk-tags { display: flex; gap: 8px; margin-bottom: 10px; }
+    .werk-tag {
+      font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+      background: rgba(249,115,22,.25); color: var(--orange); letter-spacing: .04em;
+    }
+    .werk-info h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: 4px; }
+    .werk-info p { color: var(--muted); font-size: .88rem; }
+    .werk-arrow {
+      position: absolute; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 50%;
+      background: var(--orange); display: grid; place-items: center;
+      opacity: 0; transform: translateY(-6px); transition: .35s ease;
+    }
+    .werk-card:hover .werk-arrow { opacity: 1; transform: none; }
+    .werk-arrow svg { width: 18px; height: 18px; stroke: #fff; }
+
+    /* ===== PRIJS ===== */
+    #prijs { background: var(--bg-soft); }
+    .prijs-wrap {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 56px;
+      position: relative; overflow: hidden;
+    }
+    .prijs-wrap::before {
+      content: ''; position: absolute; width: 350px; height: 350px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(249,115,22,.12), transparent 65%);
+      bottom: -120px; right: -80px; pointer-events: none;
+    }
+    .prijs-list { display: flex; flex-direction: column; gap: 18px; }
+    .prijs-item { display: flex; gap: 14px; align-items: flex-start; }
+    .prijs-item svg { width: 20px; height: 20px; stroke: var(--teal); flex-shrink: 0; margin-top: 2px; }
+    .prijs-item strong { display: block; font-weight: 700; }
+    .prijs-item small { color: var(--muted); font-size: .88rem; }
+    .prijs-cta { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* ===== REVIEWS ===== */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .review-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r); padding: 28px;
+      display: flex; flex-direction: column; gap: 16px;
+      transition: transform .3s, border-color .3s;
+    }
+    .review-card:hover { transform: translateY(-5px); border-color: rgba(249,115,22,.3); }
+    .stars { display: flex; gap: 3px; }
+    .stars svg { width: 16px; height: 16px; fill: var(--orange); }
+    .review-text { color: var(--muted); font-size: .92rem; line-height: 1.75; flex: 1; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .rav {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 800; font-size: .9rem; color: #fff; flex-shrink: 0;
+    }
+    .rav-1 { background: linear-gradient(135deg,#f97316,#fb923c); }
+    .rav-2 { background: linear-gradient(135deg,#14b8a6,#2dd4bf); }
+    .rav-3 { background: linear-gradient(135deg,#8b5cf6,#a78bfa); }
+    .reviewer-info strong { display: block; font-weight: 700; font-size: .92rem; }
+    .reviewer-info small { color: var(--muted); font-size: .8rem; }
+
+    /* ===== FAQ ===== */
+    #faq { background: var(--bg-soft); }
+    .faq-wrap { max-width: 740px; margin: 0 auto; }
+    details {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      margin-bottom: 12px; overflow: hidden; transition: border-color .3s;
+    }
+    details[open] { border-color: rgba(249,115,22,.35); }
+    summary {
+      list-style: none; cursor: pointer; padding: 22px 24px; font-weight: 700; font-size: .98rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      transition: color .2s;
+    }
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary { color: var(--orange); }
+    summary .faq-icon { width: 22px; height: 22px; stroke: var(--orange); flex-shrink: 0; transition: transform .3s; }
+    details[open] summary .faq-icon { transform: rotate(45deg); }
+    .faq-body { padding: 0 24px 22px; color: var(--muted); line-height: 1.75; font-size: .92rem; }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--bg-deep); position: relative; overflow: hidden; }
+    #contact::before {
+      content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(249,115,22,.08), transparent 65%);
+      top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none;
+    }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; position: relative; z-index: 1; }
+    .contact-info h2 { margin-bottom: 16px; }
+    .contact-info p { color: var(--muted); margin-bottom: 32px; line-height: 1.75; }
+    .contact-methods { display: flex; flex-direction: column; gap: 16px; }
+    .contact-method { display: flex; align-items: center; gap: 14px; }
+    .contact-method .cicon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--orange-dim);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .contact-method .cicon svg { width: 20px; height: 20px; stroke: var(--orange); }
+    .contact-method strong { display: block; font-weight: 700; font-size: .92rem; }
+    .contact-method span { color: var(--muted); font-size: .88rem; }
+
+    /* Form */
+    .contact-form { display: flex; flex-direction: column; gap: 18px; }
+    .field-wrap { position: relative; }
+    .field-wrap input, .field-wrap textarea, .field-wrap select {
+      width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; color: var(--text); font-family: inherit; font-size: .95rem;
+      transition: border-color .25s; outline: none; resize: none;
+    }
+    .field-wrap input:focus, .field-wrap textarea:focus, .field-wrap select:focus {
+      border-color: var(--orange);
+    }
+    .field-wrap label {
+      position: absolute; top: 50%; left: 16px; transform: translateY(-50%);
+      color: var(--muted); font-size: .88rem; pointer-events: none;
+      transition: .2s ease; background: var(--bg-card); padding: 0 4px;
+    }
+    .field-wrap textarea ~ label { top: 18px; transform: none; }
+    .field-wrap input:focus ~ label,
+    .field-wrap input:not(:placeholder-shown) ~ label,
+    .field-wrap textarea:focus ~ label,
+    .field-wrap textarea:not(:placeholder-shown) ~ label {
+      top: 0; font-size: .75rem; color: var(--orange);
+    }
+    .field-wrap input, .field-wrap textarea { appearance: none; }
+    .field-wrap select { color: var(--muted); cursor: pointer; }
+    .field-wrap select:focus { color: var(--text); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-submit {
+      background: var(--orange); color: #fff; border: none; border-radius: 99px;
+      padding: 15px 32px; font-weight: 700; font-size: 1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(249,115,22,.4); }
+    .form-submit svg { width: 18px; height: 18px; stroke: #fff; }
+    .form-note { font-size: .78rem; color: var(--muted); text-align: center; margin-top: -4px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--bg-deep); border-top: 1px solid var(--border);
+      padding: 64px 24px 28px;
+    }
+    .foot-top {
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px;
+    }
+    .foot-brand p { color: var(--muted); font-size: .9rem; max-width: 280px; margin-top: 14px; line-height: 1.7; }
+    .foot-col h4 { font-weight: 700; font-size: .9rem; margin-bottom: 18px; }
+    .foot-col ul { display: flex; flex-direction: column; gap: 12px; }
+    .foot-col ul a { color: var(--muted); font-size: .88rem; transition: color .2s; }
+    .foot-col ul a:hover { color: var(--orange); }
+    .foot-bottom {
+      max-width: 1180px; margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: .82rem;
+    }
+    .foot-bottom a { color: var(--muted); transition: color .2s; }
+    .foot-bottom a:hover { color: var(--orange); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1023px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .diensten-grid { grid-template-columns: 1fr 1fr; }
+      .dienst-card.featured { grid-column: span 2; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .foot-top { grid-template-columns: 1fr 1fr; }
+      .prijs-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      body { cursor: auto; }
+      #cur-dot, #cur-ring { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0;
+        flex-direction: column; background: rgba(24,25,31,.97); backdrop-filter: blur(20px);
+        border: 1px solid var(--border); border-radius: 20px; padding: 16px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { text-align: center; padding: 12px; }
+      .hamburger { display: block; }
+      .nav-cta { display: none; }
+      .about-grid { gap: 36px; }
+      .diensten-grid { grid-template-columns: 1fr; }
+      .dienst-card.featured { grid-column: auto; }
+      .steps-track { grid-template-columns: 1fr 1fr; }
+      .steps-track::before { display: none; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:nth-child(odd) { border-right: 1px solid var(--border); }
+      .werk-grid { grid-template-columns: 1fr; }
+      .foot-top { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 72px 20px; }
+    }
+
+    /* ===== REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      html { scroll-behavior: auto; }
+      .rv { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
 
-<div id="loader" aria-hidden="true">
-  <div class="loader-logo">vecom<span>projects</span></div>
-  <div class="loader-bar"></div>
-</div>
+<!-- Scroll progress -->
+<div id="progress-bar" aria-hidden="true"></div>
 
-<div id="glow" aria-hidden="true"></div>
+<!-- Custom cursor -->
+<div id="cur-dot" aria-hidden="true"></div>
+<div id="cur-ring" aria-hidden="true"></div>
 
+<!-- NAV -->
 <nav id="nav" aria-label="Hoofdnavigatie">
-  <a class="logo" href="#top" aria-label="Vecomprojects home">
-    <span class="logo-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#0b2530" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-    </span>
-    vecom<span>projects</span>
+  <a class="nav-logo" href="#" aria-label="Vecomprojects – terug naar top">
+    <div class="logo-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      </svg>
+    </div>
+    <span class="logo-txt">vecom<span>projects</span></span>
   </a>
-  <div class="nav-links" id="navLinks">
-    <a href="#diensten">Diensten</a>
-    <a href="#werkwijze">Werkwijze</a>
-    <a href="#werk">Werk</a>
-    <a href="#prijs">Prijs</a>
-    <a href="#faq">FAQ</a>
-    <a href="#contact" class="btn btn-nav" style="color:#05242b">Start project</a>
+
+  <div class="nav-links" id="navLinks" role="menubar">
+    <a href="#about" role="menuitem">Over ons</a>
+    <a href="#diensten" role="menuitem">Diensten</a>
+    <a href="#werk" role="menuitem">Werk</a>
+    <a href="#prijs" role="menuitem">Prijs</a>
+    <a href="#faq" role="menuitem">FAQ</a>
+    <a href="#contact" role="menuitem">Contact</a>
   </div>
-  <button class="hamburger" id="hamburger" aria-label="Menu openen" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+
+  <a href="#contact" class="nav-cta">Plan een gesprek</a>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu openen/sluiten" aria-expanded="false" aria-controls="navLinks">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
   </button>
 </nav>
 
-<header id="top">
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
-  <div class="blob blob-3"></div>
-  <div class="hero-inner">
-    <div>
-      <div class="badge reveal in"><span class="dot"></span> Webbureau uit Hengelo</div>
-      <h1 class="reveal in">Websites die <span class="gradient-text">werken</span> voor <span class="typed-wrap"><span id="typed">jou</span></span><span class="caret" aria-hidden="true"></span></h1>
-      <p class="hero-sub reveal in" data-d="1">Vecomprojects bouwt razendsnelle websites op maat voor ondernemers die online willen groeien. Geen verrassingen — wél duidelijke afspraken en een prijs die bij jouw project past.</p>
-      <div class="hero-cta reveal in" data-d="2">
-        <a href="#contact" class="btn">
-          Plan een gratis gesprek
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-        <a href="#werk" class="btn btn-ghost">Bekijk ons werk</a>
+<!-- HERO -->
+<header id="hero" role="banner">
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge rv in">
+      <span class="badge-dot" aria-hidden="true"></span>
+      Webbureau uit Hengelo &mdash; actief in heel Nederland
+    </div>
+
+    <h1 class="rv in">
+      <span class="scramble-word" id="scramble">Websites</span> die
+      <span class="highlight-txt">echt werken</span>
+      voor jouw bedrijf
+    </h1>
+
+    <p class="hero-sub rv in" data-d="1">
+      Vecomprojects bouwt websites op maat voor particulieren en ondernemers.
+      Nuchter, direct en zonder gedoe &mdash; precies zoals we dat in Twente gewend zijn.
+      Prijs op maat, duidelijke afspraken.
+    </p>
+
+    <div class="hero-buttons rv in" data-d="2">
+      <a href="#contact" class="btn-primary" id="cta-main">
+        Gratis kennismaking
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+      <a href="#werk" class="btn-secondary">
+        Bekijk ons werk
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="hero-trust rv in" data-d="3">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Prijs op maat
       </div>
-      <div class="hero-trust reveal in" data-d="3">
-        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Prijs op maat</div>
-        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Duidelijke afspraken</div>
-        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Persoonlijk contact</div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Heel Nederland
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Geen verborgen kosten
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Persoonlijk contact
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="browser" aria-hidden="true">
-        <div class="browser-bar">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="browser-url">jouwbedrijf.nl</span>
-        </div>
-        <div class="browser-body">
-          <div class="sk sk-hero"><span>Jouw nieuwe website ✦</span></div>
-          <div class="sk sk-line"></div>
-          <div class="sk sk-line short"></div>
-          <div class="sk-row">
-            <div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div>
-          </div>
-        </div>
-      </div>
-      <div class="float-chip chip-1" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        Laadtijd &lt; 1s
-      </div>
-      <div class="float-chip chip-2" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        +127% conversie
-      </div>
-    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    scroll
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Webdesign <i class="star">✦</i> Webshops <i class="star">✦</i> SEO <i class="star">✦</i> Onderhoud <i class="star">✦</i> Hosting <i class="star">✦</i> Branding <i class="star">✦</i> Maatwerk <i class="star">✦</i></span>
-    <span>Webdesign <i class="star">✦</i> Webshops <i class="star">✦</i> SEO <i class="star">✦</i> Onderhoud <i class="star">✦</i> Hosting <i class="star">✦</i> Branding <i class="star">✦</i> Maatwerk <i class="star">✦</i></span>
+<!-- TICKER -->
+<div class="ticker" aria-label="Diensten overzicht" aria-hidden="true">
+  <div class="ticker-track">
+    <!-- set 1 -->
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Webdesign</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Webshops</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>SEO &amp; vindbaarheid</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Onderhoud</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Maatwerk</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Hosting</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Conversie</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Branding</div>
+    <!-- set 2 (duplicate for seamless loop) -->
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Webdesign</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Webshops</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>SEO &amp; vindbaarheid</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Onderhoud</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Maatwerk</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Hosting</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Conversie</div>
+    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Branding</div>
   </div>
 </div>
 
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual rv">
+        <div class="about-card">
+          <p class="about-quote">
+            "Gewoon doen wat je belooft.<br>
+            Dat is de <span>Twentse manier</span>."
+          </p>
+          <div class="about-loc">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Hengelo, Overijssel
+          </div>
+          <div class="float-stats">
+            <div class="fstat">
+              <div class="num"><span class="cnt2" data-to="50">0</span>+</div>
+              <div class="lbl">Projecten</div>
+            </div>
+            <div class="fstat">
+              <div class="num"><span class="cnt2" data-to="5">0</span>.0</div>
+              <div class="lbl">Beoordeling</div>
+            </div>
+            <div class="fstat">
+              <div class="num"><span class="cnt2" data-to="100">0</span>%</div>
+              <div class="lbl">Maatwerk</div>
+            </div>
+            <div class="fstat">
+              <div class="num">&lt;<span class="cnt2" data-to="24">0</span>u</div>
+              <div class="lbl">Reactietijd</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text rv" data-d="2">
+        <span class="eyebrow">Over Vecomprojects</span>
+        <h2 class="section-title">Nuchter, direct en gewoon goed werk</h2>
+        <p>
+          Vecomprojects is een webbureau uit Hengelo met een nuchtere Twentse aanpak.
+          Geen grote verhalen of dure pakketprijzen. Wij bouwen websites die echt werken
+          — voor particulieren die online willen staan en ondernemers die willen groeien.
+        </p>
+        <p>
+          Van kleine visitekaartjesite tot complete webshop. Van startend zzp'er tot
+          gevestigd mkb-bedrijf. Wij werken voor klanten door heel Nederland en zorgen
+          dat je altijd weet waar je aan toe bent.
+        </p>
+
+        <div class="twente-list">
+          <div class="twente-item">
+            <div class="icon-sq">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <strong>Geen verrassingen achteraf</strong>
+              <span>Vaste prijs, heldere planning — vastgelegd vóór we beginnen.</span>
+            </div>
+          </div>
+          <div class="twente-item">
+            <div class="icon-sq">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <strong>Persoonlijk contact</strong>
+              <span>Je praat altijd met dezelfde persoon. Geen callcenters, geen doorverbinden.</span>
+            </div>
+          </div>
+          <div class="twente-item">
+            <div class="icon-sq">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+              <strong>Snel en mobielklaar</strong>
+              <span>Elke site laadt razendsnel en werkt perfect op elk apparaat.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIENSTEN -->
 <section id="diensten">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Diensten</span>
-      <h2>Alles voor jouw online succes</h2>
-      <p>Van eerste schets tot livegang en daarna — wij regelen het hele traject.</p>
+    <div class="section-head center rv">
+      <span class="eyebrow">Wat wij doen</span>
+      <h2 class="section-title">Van idee tot online succes</h2>
+      <p class="section-sub">Wij regelen alles rondom jouw online aanwezigheid. Eén aanspreekpunt, alles onder één dak.</p>
     </div>
-    <div class="bento">
-      <div class="bento-card bento-wide reveal">
-        <div class="icon-box ib-cyan">
+
+    <div class="diensten-grid">
+      <div class="dienst-card featured rv" data-d="1">
+        <div class="dienst-num">01 / KERNDIENST</div>
+        <div class="dienst-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         </div>
         <h3>Websites op maat</h3>
-        <p>Geen standaard templates, maar een uniek ontwerp dat past bij jouw merk. Snel, veilig en gebouwd om te converteren — op elk apparaat.</p>
-        <div class="tagrow"><span class="tag">Responsive</span><span class="tag">Razendsnel</span><span class="tag">Uniek design</span></div>
+        <p>Geen templates van de plank. Jouw website is uniek, net als jouw bedrijf. We ontwerpen én bouwen alles op maat — van de eerste schets tot livegang. Snel, veilig, mobielvriendelijk en klaar voor Google.</p>
       </div>
-      <div class="bento-card reveal" data-d="1">
-        <div class="icon-box ib-pink">
+
+      <div class="dienst-card rv" data-d="1">
+        <div class="dienst-num">02</div>
+        <div class="dienst-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         </div>
         <h3>Webshops</h3>
-        <p>Verkoop online met een webshop die klanten moeiteloos door de checkout leidt.</p>
+        <p>Online verkopen zonder gedoe. Wij bouwen jouw webshop inclusief iDEAL, voorraadbeheer en mobielvriendelijke checkout.</p>
       </div>
-      <div class="bento-card reveal" data-d="1">
-        <div class="icon-box ib-violet">
+
+      <div class="dienst-card rv" data-d="2">
+        <div class="dienst-num">03</div>
+        <div class="dienst-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </div>
         <h3>SEO &amp; vindbaarheid</h3>
-        <p>Hoger in Google met technische optimalisatie en slimme contentstructuur.</p>
+        <p>Hoger in Google zonder betaalde advertenties. Technische SEO, slimme content en snelheidsoptimalisatie.</p>
       </div>
-      <div class="bento-card bento-wide reveal" data-d="2">
-        <div class="icon-box ib-amber">
+
+      <div class="dienst-card rv" data-d="2">
+        <div class="dienst-num">04</div>
+        <div class="dienst-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
         </div>
         <h3>Onderhoud &amp; support</h3>
-        <p>Na livegang laten we je niet los. Updates, back-ups, snelheidsmonitoring en snelle support wanneer jij het nodig hebt — alles in duidelijke afspraken vastgelegd.</p>
-        <div class="tagrow"><span class="tag">Updates</span><span class="tag">Back-ups</span><span class="tag">Snelle support</span></div>
+        <p>Na de livegang blijven wij beschikbaar. Updates, back-ups, snelheidsmonitoring en snelle support wanneer je ons nodig hebt.</p>
+      </div>
+
+      <div class="dienst-card rv" data-d="3">
+        <div class="dienst-num">05</div>
+        <div class="dienst-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Hosting &amp; beheer</h3>
+        <p>Snelle, veilige hosting in Nederland. Inclusief SSL-certificaat, dagelijkse back-ups en 99.9% uptime garantie.</p>
+      </div>
+
+      <div class="dienst-card rv" data-d="3">
+        <div class="dienst-num">06</div>
+        <div class="dienst-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Huisstijl &amp; branding</h3>
+        <p>Logo, kleurenpalet, typografie — wij zorgen dat jouw merk er professioneel uitziet op elk platform.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="process" id="werkwijze">
+<!-- WERKWIJZE -->
+<section id="werkwijze">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Werkwijze</span>
-      <h2>Van idee naar livegang in 4 stappen</h2>
-      <p>Duidelijke afspraken in elke fase. Jij weet altijd waar je aan toe bent.</p>
+    <div class="section-head center rv">
+      <span class="eyebrow">Onze aanpak</span>
+      <h2 class="section-title">In 4 stappen naar jouw website</h2>
+      <p class="section-sub">Geen eindeloze vergaderingen. Gewoon een helder traject van A naar B.</p>
     </div>
-    <div class="steps">
-      <div class="step reveal">
-        <div class="step-num">01</div>
+
+    <div class="steps-track" role="list">
+      <div class="step-item rv" data-d="1" role="listitem">
+        <div class="step-circle"><span class="step-num-big">01</span></div>
         <h3>Kennismaken</h3>
-        <p>Gratis en vrijblijvend gesprek over jouw doelen, wensen en budget. Koffie staat klaar.</p>
+        <p>Gratis en vrijblijvend gesprek. Online of bij jou op locatie. We luisteren naar jouw wensen, doelen en budget.</p>
       </div>
-      <div class="step reveal" data-d="1">
-        <div class="step-num">02</div>
-        <h3>Voorstel op maat</h3>
-        <p>Je ontvangt een helder plan met vaste prijs, planning en concrete afspraken.</p>
+      <div class="step-item rv" data-d="2" role="listitem">
+        <div class="step-circle"><span class="step-num-big">02</span></div>
+        <h3>Voorstel</h3>
+        <p>Je ontvangt een helder voorstel: vaste prijs, planning en exacte scope. Geen kleine lettertjes.</p>
       </div>
-      <div class="step reveal" data-d="2">
-        <div class="step-num">03</div>
-        <h3>Ontwerp &amp; bouw</h3>
-        <p>We ontwerpen en bouwen jouw website. Je kijkt mee en geeft feedback in elke fase.</p>
+      <div class="step-item rv" data-d="3" role="listitem">
+        <div class="step-circle"><span class="step-num-big">03</span></div>
+        <h3>Bouwen</h3>
+        <p>We gaan aan de slag. Je kijkt mee en geeft feedback. Strakke planning, korte lijnen.</p>
       </div>
-      <div class="step reveal" data-d="3">
-        <div class="step-num">04</div>
-        <h3>Live &amp; groeien</h3>
-        <p>Jouw site gaat live. Wij blijven beschikbaar voor onderhoud, support en doorontwikkeling.</p>
+      <div class="step-item rv" data-d="4" role="listitem">
+        <div class="step-circle"><span class="step-num-big">04</span></div>
+        <h3>Live &amp; klaar</h3>
+        <p>Jouw website gaat live. Inclusief uitleg zodat jij zelf content kunt aanpassen wanneer je wilt.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section>
+<!-- STATS -->
+<section id="stats" aria-label="Statistieken">
   <div class="container">
-    <div class="stats">
-      <div class="stat reveal"><h3><span class="count" data-to="50">0</span><span class="unit">+</span></h3><p>Projecten opgeleverd</p></div>
-      <div class="stat reveal" data-d="1"><h3><span class="count" data-to="100">0</span><span class="unit">%</span></h3><p>Maatwerk</p></div>
-      <div class="stat reveal" data-d="2"><h3><span class="count" data-to="5">0</span><span class="unit">★</span></h3><p>Gemiddelde beoordeling</p></div>
-      <div class="stat reveal" data-d="3"><h3>&lt;<span class="count" data-to="24">0</span><span class="unit">u</span></h3><p>Reactietijd</p></div>
+    <div class="stats-grid">
+      <div class="stat-item rv">
+        <div class="stat-num"><span class="cnt" data-to="50">0</span><span class="unit">+</span></div>
+        <div class="stat-lbl">Projecten opgeleverd</div>
+      </div>
+      <div class="stat-item rv" data-d="1">
+        <div class="stat-num"><span class="cnt" data-to="100">0</span><span class="unit">%</span></div>
+        <div class="stat-lbl">Vaste prijs, geen verrassingen</div>
+      </div>
+      <div class="stat-item rv" data-d="2">
+        <div class="stat-num"><span class="cnt" data-to="5">0</span><span class="unit">★</span></div>
+        <div class="stat-lbl">Gemiddelde klantbeoordeling</div>
+      </div>
+      <div class="stat-item rv" data-d="3">
+        <div class="stat-num">&lt;<span class="cnt" data-to="2">0</span><span class="unit">s</span></div>
+        <div class="stat-lbl">Gemiddelde laadtijd</div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="werk" style="padding-top:0">
+<!-- WERK -->
+<section id="werk">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head rv">
       <span class="eyebrow">Ons werk</span>
-      <h2>Projecten waar we trots op zijn</h2>
-      <p>Een greep uit websites die we voor ondernemers hebben gebouwd.</p>
+      <h2 class="section-title">Projecten waar we trots op zijn</h2>
+      <p class="section-sub">Van horecawebsite tot complete webshop — dit zijn een aantal projecten die we voor onze klanten bouwden.</p>
     </div>
-    <div class="work-grid">
-      <a class="work-card reveal" href="#contact" aria-label="Project: horecawebsite">
-        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=70&auto=format" alt="Sfeervol restaurant-interieur, project voor horecaondernemer" loading="lazy">
-        <div class="work-overlay"><h3>Horeca &amp; reserveringen</h3><p>Website met online reserveren en menukaart</p></div>
-        <span class="work-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+
+    <div class="werk-grid">
+      <a class="werk-card rv" href="#contact" aria-label="Project Horeca &amp; Reserveringen openen">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=70&auto=format" alt="Modern restaurant interieur — website voor horecaondernemer" loading="lazy">
+        <div class="werk-info">
+          <div class="werk-tags"><span class="werk-tag">Webdesign</span><span class="werk-tag">Reserveren</span></div>
+          <h3>Horeca &amp; Reserveringen</h3>
+          <p>Online tafelreservering en dynamische menukaart</p>
+        </div>
+        <span class="werk-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </span>
       </a>
-      <a class="work-card reveal" data-d="1" href="#contact" aria-label="Project: webshop">
-        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=70&auto=format" alt="Klant rekent af bij moderne webshop, e-commerce project" loading="lazy">
-        <div class="work-overlay"><h3>Webshop &amp; betalingen</h3><p>E-commerce met iDEAL en voorraadbeheer</p></div>
-        <span class="work-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+
+      <a class="werk-card rv" data-d="1" href="#contact" aria-label="Project Webshop met iDEAL openen">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=70&auto=format" alt="Klant betaalt via webshop — e-commerce project" loading="lazy">
+        <div class="werk-info">
+          <div class="werk-tags"><span class="werk-tag">Webshop</span><span class="werk-tag">iDEAL</span></div>
+          <h3>E-commerce &amp; Webshop</h3>
+          <p>Volledig webshop met betalingen en voorraadbeheer</p>
+        </div>
+        <span class="werk-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </span>
       </a>
-      <a class="work-card reveal" data-d="1" href="#contact" aria-label="Project: bouwbedrijf">
-        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=70&auto=format" alt="Bouwtekeningen en helm op tafel, project voor bouwbedrijf" loading="lazy">
-        <div class="work-overlay"><h3>Bouw &amp; installatie</h3><p>Portfolio-site met offerte-aanvraag</p></div>
-        <span class="work-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+
+      <a class="werk-card rv" data-d="1" href="#contact" aria-label="Project Bouw &amp; Installatie openen">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=70&auto=format" alt="Bouwproject met tekeningen — website voor bouwbedrijf" loading="lazy">
+        <div class="werk-info">
+          <div class="werk-tags"><span class="werk-tag">Portfolio</span><span class="werk-tag">Offerte</span></div>
+          <h3>Bouw &amp; Installatie</h3>
+          <p>Portfolio-site met online offerte-aanvraag</p>
+        </div>
+        <span class="werk-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </span>
       </a>
-      <a class="work-card reveal" data-d="2" href="#contact" aria-label="Project: personal trainer">
-        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=70&auto=format" alt="Sporter traint in moderne sportschool, project voor personal trainer" loading="lazy">
-        <div class="work-overlay"><h3>Sport &amp; coaching</h3><p>Boekingssysteem en ledenomgeving</p></div>
-        <span class="work-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+
+      <a class="werk-card rv" data-d="2" href="#contact" aria-label="Project Personal Trainer openen">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=70&auto=format" alt="Sporters trainen in een sportschool — website voor personal trainer" loading="lazy">
+        <div class="werk-info">
+          <div class="werk-tags"><span class="werk-tag">Coaching</span><span class="werk-tag">Boekingen</span></div>
+          <h3>Sport &amp; Coaching</h3>
+          <p>Boekingssysteem en ledenomgeving voor coaches</p>
+        </div>
+        <span class="werk-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </span>
       </a>
     </div>
   </div>
 </section>
 
-<section class="process" id="prijs">
+<!-- PRIJS -->
+<section id="prijs">
   <div class="container">
-    <div class="price-wrap reveal">
+    <div class="prijs-wrap rv">
       <div>
         <span class="eyebrow">Prijs</span>
-        <h2>Geen pakketten. <span class="gradient-text">Prijs op maat.</span></h2>
-        <p>Elk bedrijf is anders — dus elke website ook. Na een gratis kennismaking ontvang je een voorstel met een vaste prijs die precies past bij jouw wensen en budget. Geen kleine lettertjes, geen verrassingen achteraf.</p>
-        <a href="#contact" class="btn">Vraag een offerte aan
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
+        <h2 class="section-title">Geen pakketprijzen.<br><span class="highlight-txt">Prijs op maat.</span></h2>
+        <p style="color:var(--muted);margin-bottom:28px;line-height:1.75">
+          Elk project is anders, dus elke prijs is anders. Na een gratis kennismakingsgesprek
+          ontvang je een offerte op maat — met een vaste prijs, een concrete planning en
+          duidelijke afspraken. Geen uurtarief, geen verassingen achteraf.
+        </p>
+        <div class="hero-buttons" style="justify-content:flex-start">
+          <a href="#contact" class="btn-primary">
+            Vraag een gratis offerte
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
       </div>
-      <ul class="check-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><div>Vaste prijs vooraf<small>Je weet exact wat je betaalt — vooraf afgesproken.</small></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><div>Duidelijke afspraken<small>Planning, opleverdatum en scope zwart-op-wit.</small></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><div>Gratis kennismaking<small>Vrijblijvend gesprek, online of in Hengelo.</small></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><div>Jij blijft eigenaar<small>Van domein, content én website. Altijd.</small></div></li>
+      <ul class="prijs-list" role="list">
+        <li class="prijs-item" role="listitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div><strong>Vaste prijs, vooraf afgesproken</strong><small>Je weet exact wat je betaalt. Geen extra facturen achteraf.</small></div>
+        </li>
+        <li class="prijs-item" role="listitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div><strong>Passend bij jouw budget</strong><small>Of je nu starter bent of gevestigd mkb — we zoeken een oplossing.</small></div>
+        </li>
+        <li class="prijs-item" role="listitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div><strong>Gratis kennismakingsgesprek</strong><small>Online of in Hengelo. Vrijblijvend en zonder verplichtingen.</small></div>
+        </li>
+        <li class="prijs-item" role="listitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div><strong>Jij blijft altijd eigenaar</strong><small>Van domein, content én code. Geen lock-in, altijd overdraagbaar.</small></div>
+        </li>
+        <li class="prijs-item" role="listitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div><strong>Heel Nederland</strong><small>Gevestigd in Hengelo, maar wij werken voor klanten door het hele land.</small></div>
+        </li>
       </ul>
     </div>
   </div>
 </section>
 
-<section>
+<!-- REVIEWS -->
+<section id="reviews">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head center rv">
       <span class="eyebrow">Klanten</span>
-      <h2>Wat ondernemers over ons zeggen</h2>
+      <h2 class="section-title">Wat onze klanten zeggen</h2>
     </div>
-    <div class="quotes">
-      <div class="quote reveal">
-        <div class="starsrow" aria-label="5 van 5 sterren">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <div class="reviews-grid">
+      <article class="review-card rv" data-d="1">
+        <div class="stars" aria-label="5 van 5 sterren">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
-        <p>"Eindelijk een partij die gewoon doet wat ze beloven. Heldere afspraken, strakke planning en een website waar we écht trots op zijn."</p>
-        <div class="quote-who"><span class="avatar av-1">MB</span><div><strong>Mark B.</strong><small>Bouwbedrijf, Hengelo</small></div></div>
-      </div>
-      <div class="quote reveal" data-d="1">
-        <div class="starsrow" aria-label="5 van 5 sterren">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <p class="review-text">"Eindelijk een webbureau dat doet wat het belooft. Geen gezeur, gewoon een strakke website op tijd en binnen budget. Precies de Twentse aanpak die ik zocht."</p>
+        <div class="reviewer">
+          <span class="rav rav-1" aria-hidden="true">MB</span>
+          <div class="reviewer-info">
+            <strong>Mark B.</strong>
+            <small>Bouwbedrijf, Hengelo</small>
+          </div>
         </div>
-        <p>"Onze webshop draait sinds de livegang als een trein. De omzet uit online verkoop is meer dan verdubbeld. Aanrader!"</p>
-        <div class="quote-who"><span class="avatar av-2">SV</span><div><strong>Sanne V.</strong><small>Webshop-eigenaar, Enschede</small></div></div>
-      </div>
-      <div class="quote reveal" data-d="2">
-        <div class="starsrow" aria-label="5 van 5 sterren">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </article>
+
+      <article class="review-card rv" data-d="2">
+        <div class="stars" aria-label="5 van 5 sterren">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
-        <p>"Snelle communicatie, denken actief mee en leveren kwaliteit. Onze nieuwe site scoort bovendien veel beter in Google."</p>
-        <div class="quote-who"><span class="avatar av-3">TK</span><div><strong>Thomas K.</strong><small>Personal trainer, Hengelo</small></div></div>
-      </div>
+        <p class="review-text">"Onze webshop draait als een zonnetje. De omzet uit online verkoop is meer dan verdubbeld. Snelle communicatie en denken echt mee met je business."</p>
+        <div class="reviewer">
+          <span class="rav rav-2" aria-hidden="true">SV</span>
+          <div class="reviewer-info">
+            <strong>Sanne V.</strong>
+            <small>Webshop-eigenaar, Enschede</small>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card rv" data-d="3">
+        <div class="stars" aria-label="5 van 5 sterren">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">"Vanuit Rotterdam laten bouwen in Hengelo — geen enkel probleem. Alles liep via duidelijke communicatie en het resultaat is top. Zeker een aanrader."</p>
+        <div class="reviewer">
+          <span class="rav rav-3" aria-hidden="true">TK</span>
+          <div class="reviewer-info">
+            <strong>Thomas K.</strong>
+            <small>Ondernemer, Rotterdam</small>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="process" id="faq">
+<!-- FAQ -->
+<section id="faq">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">FAQ</span>
-      <h2>Veelgestelde vragen</h2>
+    <div class="section-head center rv">
+      <span class="eyebrow">Veelgestelde vragen</span>
+      <h2 class="section-title">Antwoord op jouw vragen</h2>
     </div>
-    <div class="faq reveal">
+    <div class="faq-wrap rv">
       <details>
-        <summary>Wat kost een website bij Vecomprojects?
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <summary>
+          Wat kost een website bij Vecomprojects?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </summary>
-        <div class="faq-body">Elke website is maatwerk, dus de prijs hangt af van jouw wensen. Na een gratis kennismakingsgesprek ontvang je een voorstel met een vaste prijs — zonder verborgen kosten.</div>
+        <div class="faq-body">Elke website is maatwerk, dus elke prijs ook. Na een gratis kennismakingsgesprek ontvang je een offerte op maat met een vaste totaalprijs. Geen uurtarieven, geen onverwachte meerkosten.</div>
       </details>
       <details>
-        <summary>Hoe lang duurt het bouwen van een website?
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <summary>
+          Hoe lang duurt het bouwen van mijn website?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </summary>
-        <div class="faq-body">Gemiddeld 3 tot 6 weken, afhankelijk van de omvang. In het voorstel spreken we een concrete opleverdatum af, zodat je precies weet waar je aan toe bent.</div>
+        <div class="faq-body">Gemiddeld 3 tot 6 weken, afhankelijk van de omvang. In het voorstel spreken we een concrete opleverdatum af die we ook nakomen.</div>
       </details>
       <details>
-        <summary>Kan ik de website zelf aanpassen?
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <summary>
+          Kan ik de website zelf aanpassen na oplevering?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </summary>
-        <div class="faq-body">Jazeker! We bouwen je website zo dat je zelf eenvoudig teksten en afbeeldingen kunt aanpassen. Je krijgt bovendien een korte uitleg bij oplevering.</div>
+        <div class="faq-body">Ja. We bouwen je website met een gebruiksvriendelijk CMS zodat je zelf teksten en afbeeldingen kunt aanpassen. Bij oplevering krijg je een uitleg zodat je meteen aan de slag kunt.</div>
       </details>
       <details>
-        <summary>Verzorgen jullie ook hosting en onderhoud?
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <summary>
+          Werken jullie alleen voor bedrijven in Hengelo/Twente?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </summary>
-        <div class="faq-body">Ja. We bieden hosting, updates, back-ups en support aan in een overzichtelijk onderhoudspakket. Ook hier geldt: duidelijke afspraken en geen verrassingen.</div>
+        <div class="faq-body">Nee! We zijn gevestigd in Hengelo maar werken voor klanten door heel Nederland. Gesprekken voeren we online of bij jou op locatie — wat voor jou het beste uitkomt.</div>
       </details>
       <details>
-        <summary>Werken jullie alleen voor bedrijven in Hengelo?
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <summary>
+          Bieden jullie ook onderhoud en hosting aan?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </summary>
-        <div class="faq-body">Nee hoor! We zijn gevestigd in Hengelo, maar werken voor ondernemers in heel Nederland. Een kennismaking kan op locatie of gewoon online.</div>
+        <div class="faq-body">Ja. We bieden overzichtelijke onderhouds- en hostingpakketten aan. Inclusief updates, back-ups, snelheidsmonitoring en snelle support bij problemen.</div>
+      </details>
+      <details>
+        <summary>
+          Ook als particulier een website laten bouwen?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </summary>
+        <div class="faq-body">Absoluut. Of je nu een persoonlijke portfolio, een hobby-site of een eenvoudige informatiepagina wilt — wij helpen ook particulieren met een betaalbare website op maat.</div>
       </details>
     </div>
   </div>
 </section>
 
+<!-- CONTACT -->
 <section id="contact">
   <div class="container">
-    <div class="cta-box reveal">
-      <h2>Klaar om online te <span class="gradient-text">groeien</span>?</h2>
-      <p>Plan een gratis en vrijblijvend kennismakingsgesprek. Binnen 24 uur reactie, beloofd.</p>
-      <a class="btn" href="mailto:info@vecomprojects.nl">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        info@vecomprojects.nl
-      </a>
+    <div class="contact-inner">
+      <div class="rv">
+        <span class="eyebrow">Contact</span>
+        <h2 class="section-title">Klaar om te starten?</h2>
+        <p>Vul het formulier in of stuur ons een mail. We reageren binnen 24 uur — gewoon nuchter en direct, zoals het hoort.</p>
+        <div class="contact-methods">
+          <div class="contact-method">
+            <div class="cicon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <strong>E-mail</strong>
+              <span><a href="mailto:info@vecomprojects.nl" style="color:var(--muted)">info@vecomprojects.nl</a></span>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="cicon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <strong>Locatie</strong>
+              <span>Hengelo, Overijssel — actief in heel Nederland</span>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="cicon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>Reactietijd</strong>
+              <span>Wij reageren binnen 24 uur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form rv" data-d="2" id="contactForm" novalidate aria-label="Contactformulier">
+        <div class="form-row">
+          <div class="field-wrap">
+            <input type="text" id="naam" name="naam" placeholder=" " required autocomplete="name">
+            <label for="naam">Naam *</label>
+          </div>
+          <div class="field-wrap">
+            <input type="email" id="email" name="email" placeholder=" " required autocomplete="email">
+            <label for="email">E-mailadres *</label>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <input type="text" id="bedrijf" name="bedrijf" placeholder=" " autocomplete="organization">
+          <label for="bedrijf">Bedrijfsnaam</label>
+        </div>
+        <div class="field-wrap">
+          <select id="dienst" name="dienst" aria-label="Welke dienst heeft u interesse in?">
+            <option value="" disabled selected>Welke dienst interesseert je?</option>
+            <option>Website op maat</option>
+            <option>Webshop</option>
+            <option>SEO &amp; vindbaarheid</option>
+            <option>Onderhoud &amp; support</option>
+            <option>Hosting &amp; beheer</option>
+            <option>Huisstijl &amp; branding</option>
+            <option>Iets anders</option>
+          </select>
+        </div>
+        <div class="field-wrap">
+          <textarea id="bericht" name="bericht" rows="5" placeholder=" " required></textarea>
+          <label for="bericht">Vertel ons over jouw project *</label>
+        </div>
+        <button type="submit" class="form-submit">
+          Verstuur bericht
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+        <p class="form-note">Wij gebruiken jouw gegevens uitsluitend om contact met je op te nemen.</p>
+      </form>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="foot-grid">
-    <div>
-      <a class="logo" href="#top">
-        <span class="logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#0b2530" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </span>
-        vecom<span>projects</span>
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a class="nav-logo" href="#" aria-label="Vecomprojects home">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <span class="logo-txt">vecom<span>projects</span></span>
       </a>
-      <p>Webbureau uit Hengelo. Wij bouwen websites op maat voor ondernemers die online willen groeien — met duidelijke afspraken en een eerlijke prijs.</p>
+      <p>Webbureau uit Hengelo. Websites op maat voor particulieren en ondernemers in heel Nederland. Nuchter, eerlijk en gewoon goed werk.</p>
     </div>
-    <div>
+
+    <div class="foot-col">
       <h4>Navigatie</h4>
       <ul>
+        <li><a href="#about">Over ons</a></li>
         <li><a href="#diensten">Diensten</a></li>
         <li><a href="#werkwijze">Werkwijze</a></li>
-        <li><a href="#werk">Werk</a></li>
+        <li><a href="#werk">Ons werk</a></li>
         <li><a href="#prijs">Prijs</a></li>
-        <li><a href="#faq">FAQ</a></li>
       </ul>
     </div>
-    <div>
+
+    <div class="foot-col">
+      <h4>Diensten</h4>
+      <ul>
+        <li><a href="#diensten">Website op maat</a></li>
+        <li><a href="#diensten">Webshop</a></li>
+        <li><a href="#diensten">SEO</a></li>
+        <li><a href="#diensten">Hosting</a></li>
+        <li><a href="#diensten">Onderhoud</a></li>
+      </ul>
+    </div>
+
+    <div class="foot-col">
       <h4>Contact</h4>
       <ul>
-        <li class="foot-loc">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Hengelo, Overijssel
-        </li>
         <li><a href="mailto:info@vecomprojects.nl">info@vecomprojects.nl</a></li>
+        <li><a href="#contact">Offerte aanvragen</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li style="color:var(--muted);font-size:.88rem;margin-top:4px">Hengelo, Overijssel</li>
       </ul>
     </div>
   </div>
+
   <div class="foot-bottom">
-    <span>© 2026 Vecomprojects. Alle rechten voorbehouden.</span>
-    <span>Met ♥ gemaakt in Hengelo</span>
+    <span>&copy; 2026 Vecomprojects &mdash; Alle rechten voorbehouden</span>
+    <span>
+      <a href="#">Privacybeleid</a> &middot;
+      <a href="#">Algemene voorwaarden</a> &middot;
+      Met ♥ gemaakt in Hengelo
+    </span>
   </div>
 </footer>
 
+<!-- ===== JAVASCRIPT ===== -->
 <script>
-window.addEventListener('load',()=>{
-  setTimeout(()=>document.getElementById('loader').classList.add('done'),500);
-});
+(function () {
+  'use strict';
 
-const glow=document.getElementById('glow');
-let gx=0,gy=0,tx=0,ty=0;
-document.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
-(function loop(){gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;glow.style.left=gx+'px';glow.style.top=gy+'px';requestAnimationFrame(loop)})();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+  /* ── Scroll progress ── */
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const s = document.documentElement;
+    bar.style.width = (s.scrollTop / (s.scrollHeight - s.clientHeight) * 100) + '%';
+  }, { passive: true });
 
-const burger=document.getElementById('hamburger'),links=document.getElementById('navLinks');
-burger.addEventListener('click',()=>{
-  const open=links.classList.toggle('open');
-  burger.setAttribute('aria-expanded',open);
-});
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+  /* ── Custom cursor ── */
+  const dot = document.getElementById('cur-dot');
+  const ring = document.getElementById('cur-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
 
-const words=['jou','jouw klanten','jouw groei','jouw merk'];
-const typedEl=document.getElementById('typed');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduced){
-  let wi=0,ci=words[0].length,del=true;
-  setTimeout(function tick(){
-    const w=words[wi];
-    if(del){ci--;if(ci===0){del=false;wi=(wi+1)%words.length}}
-    else{ci++;if(ci===words[wi].length){del=true;typedEl.textContent=words[wi];setTimeout(tick,2200);return}}
-    typedEl.textContent=(del?w:words[wi]).slice(0,ci);
-    setTimeout(tick,del?55:90);
-  },2200);
-}
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  if (!reduced) {
+    (function animCursor() {
+      rx += (mx - rx) * 0.14;
+      ry += (my - ry) * 0.14;
+      dot.style.left = mx + 'px';
+      dot.style.top = my + 'px';
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animCursor);
+    })();
+  }
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
-}),{threshold:.15});
-document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
-
-const cio=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  const el=e.target,to=+el.dataset.to,t0=performance.now(),dur=reduced?1:1400;
-  (function step(t){
-    const p=Math.min((t-t0)/dur,1);
-    el.textContent=Math.round(to*(1-Math.pow(1-p,3)));
-    if(p<1)requestAnimationFrame(step);
-  })(t0);
-  cio.unobserve(el);
-}),{threshold:.6});
-document.querySelectorAll('.count').forEach(el=>cio.observe(el));
-
-document.querySelectorAll('.bento-card').forEach(card=>{
-  card.addEventListener('mousemove',e=>{
-    const r=card.getBoundingClientRect();
-    card.style.setProperty('--mx',(e.clientX-r.left)+'px');
-    card.style.setProperty('--my',(e.clientY-r.top)+'px');
+  document.querySelectorAll('a, button, .dienst-card, .werk-card, details summary, .review-card').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
   });
-});
+
+  /* ── Navbar ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 30), { passive: true });
+
+  /* ── Mobile menu ── */
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', false);
+  }));
+
+  /* ── Reveal on scroll ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
+
+  /* ── Count-up ── */
+  function countUp(el, to, dur) {
+    const t0 = performance.now();
+    (function step(t) {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  const cio = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, to = +el.dataset.to, dur = reduced ? 1 : 1600;
+      countUp(el, to, dur);
+      cio.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.cnt, .cnt2').forEach(el => cio.observe(el));
+
+  /* ── Particles canvas ── */
+  if (!reduced) {
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+
+    function resize() {
+      W = canvas.width = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const N = 60;
+    for (let i = 0; i < N; i++) {
+      particles.push({
+        x: Math.random() * 1920, y: Math.random() * 1080,
+        vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4,
+        r: Math.random() * 1.5 + .5, a: Math.random()
+      });
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(249,115,22,${p.a * .5})`;
+        ctx.fill();
+      });
+      // draw connections
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(249,115,22,${(1 - dist / 140) * .12})`;
+            ctx.lineWidth = .8;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+  }
+
+  /* ── Text scramble on hero H1 ── */
+  if (!reduced) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    const el = document.getElementById('scramble');
+    const original = el.textContent;
+    let frame = 0, frameLimit = 16;
+
+    function scramble() {
+      frame++;
+      el.textContent = original.split('').map((ch, i) => {
+        if (i < frame / frameLimit * original.length) return original[i];
+        return chars[Math.floor(Math.random() * chars.length)];
+      }).join('');
+      if (frame < frameLimit * original.length / original.length * original.length) {
+        requestAnimationFrame(scramble);
+      } else {
+        el.textContent = original;
+      }
+    }
+    setTimeout(scramble, 600);
+  }
+
+  /* ── Dienst card spotlight ── */
+  document.querySelectorAll('.dienst-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--cx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* ── Magnetic CTA buttons ── */
+  if (!reduced) {
+    document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const dx = (e.clientX - cx) * .25, dy = (e.clientY - cy) * .25;
+        btn.style.transform = `translate(${dx}px,${dy}px) translateY(-2px)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+  }
+
+  /* ── Form submit feedback ── */
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const btn = this.querySelector('.form-submit');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Verzonden!';
+    btn.style.background = '#14b8a6';
+    btn.disabled = true;
+    setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; btn.disabled = false; this.reset(); }, 3500);
+  });
+
+})();
 </script>
 </body>
 </html>
