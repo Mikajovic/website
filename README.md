@@ -17,10 +17,11 @@ python3 -m http.server 8000
 ## Structuur
 
 ```
-index.html        # alle content & secties
-css/styles.css    # licht thema, layout en animaties
-js/main.js        # scroll-reveal, tellers, tilt, magnetische knoppen, menu
+index.html        # alles in één bestand: HTML, CSS (<style>) en JS (<script>)
 ```
+
+De volledige site zit in dit ene bestand — geen losse CSS- of JS-bestanden,
+geen externe afhankelijkheden (alleen de Google-fonts worden online geladen).
 
 ## Highlights
 
@@ -37,8 +38,10 @@ js/main.js        # scroll-reveal, tellers, tilt, magnetische knoppen, menu
 
 ## Inhoud aanpassen
 
-- Teksten en secties: `index.html`.
-- Kleuren en stijl: de CSS-variabelen bovenin `css/styles.css` (`:root`).
+Alles staat in `index.html`:
+
+- Teksten en secties: in de HTML.
+- Kleuren en stijl: de CSS-variabelen in het `<style>`-blok (`:root`).
 - Het contactformulier toont nu een client-side bevestiging. Koppel het aan
-  een echte mail-/formulierservice door de `submit`-handler in `js/main.js`
-  aan te passen.
+  een echte mail-/formulierservice door de `submit`-handler in het
+  `<script>`-blok aan te passen.
