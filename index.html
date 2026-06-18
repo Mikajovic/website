@@ -226,17 +226,30 @@
 
     /* DIENSTEN */
     #diensten { background: var(--surface); }
-    .diensten-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 44px; }
+    .diensten-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 50px; }
     .dienst {
-      display: flex; align-items: flex-start; gap: 16px; padding: 24px; background: var(--bg);
-      border: 1px solid var(--border); border-radius: var(--r); transition: transform .3s, box-shadow .3s, border-color .3s;
+      display: flex; align-items: flex-start; gap: 18px; padding: 28px 26px 26px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 18px;
+      position: relative; overflow: hidden;
+      transition: transform .32s cubic-bezier(.2,.7,.3,1), box-shadow .32s, border-color .32s;
     }
-    .dienst:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); border-color: rgba(30,58,138,.35); }
-    .dienst .di { width: 44px; height: 44px; border-radius: 11px; background: rgba(30,58,138,.07); display: grid; place-items: center; flex-shrink: 0; transition: background .3s; }
-    .dienst:hover .di { background: var(--navy); }
-    .dienst .di svg { width: 22px; height: 22px; stroke: var(--navy); transition: stroke .3s; }
+    .dienst::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--navy), var(--gold-bright));
+      transform: scaleX(0); transform-origin: left; transition: transform .38s cubic-bezier(.2,.7,.3,1);
+      border-radius: 18px 18px 0 0;
+    }
+    .dienst:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -18px rgba(30,58,138,.22); border-color: rgba(30,58,138,.28); }
+    .dienst:hover::before { transform: scaleX(1); }
+    .dienst .di {
+      width: 48px; height: 48px; border-radius: 13px; flex-shrink: 0;
+      background: rgba(30,58,138,.08); display: grid; place-items: center;
+      transition: background .32s, transform .32s;
+    }
+    .dienst:hover .di { background: var(--navy); transform: scale(1.08) rotate(-4deg); }
+    .dienst .di svg { width: 23px; height: 23px; stroke: var(--navy); transition: stroke .32s; }
     .dienst:hover .di svg { stroke: #fff; }
-    .dienst p { font-size: .96rem; color: var(--text); font-weight: 500; padding-top: 9px; }
+    .dienst p { font-size: .97rem; color: var(--text); font-weight: 500; padding-top: 7px; line-height: 1.55; }
     .dienst.wide { grid-column: span 2; }
 
     /* WERKWIJZE */
@@ -268,14 +281,38 @@
     .free-note { display: inline-flex; align-items: center; gap: 10px; background: rgba(180,83,9,.22);
       border: 1px solid rgba(217,119,6,.5); color: #fde4c4; border-radius: 99px; padding: 9px 18px; font-weight: 600; font-size: .9rem; margin-top: 28px; }
     .free-note svg { width: 18px; height: 18px; stroke: var(--gold-bright); }
-    .contact-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
-    .btn-gold { display: inline-flex; align-items: center; gap: 11px; padding: 15px 30px; background: var(--gold-bright);
-      color: #fff; border-radius: 99px; font-weight: 600; cursor: pointer; transition: transform .25s, box-shadow .25s, background .25s; }
-    .btn-gold:hover { background: var(--gold); transform: translateY(-3px); box-shadow: 0 16px 34px -12px rgba(217,119,6,.7); }
-    .btn-gold svg { width: 18px; height: 18px; stroke: #fff; }
-    .btn-outline { display: inline-flex; align-items: center; gap: 11px; padding: 15px 28px; background: transparent;
-      color: #fff; border: 1.5px solid rgba(255,255,255,.3); border-radius: 99px; font-weight: 600; transition: border-color .25s, background .25s; }
-    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,.06); }
+    .contact-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 16px; }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 12px; padding: 17px 34px;
+      background: var(--gold-bright); color: #fff; border-radius: 99px; font-weight: 700;
+      font-size: 1rem; cursor: pointer; position: relative; overflow: hidden;
+      transition: transform .25s, box-shadow .25s, background .25s;
+    }
+    .btn-gold::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit;
+      background: rgba(255,255,255,.15); transform: scaleX(0); transform-origin: left;
+      transition: transform .35s ease;
+    }
+    .btn-gold:hover::before { transform: scaleX(1); }
+    .btn-gold:hover { background: var(--gold); transform: translateY(-3px); box-shadow: 0 20px 40px -12px rgba(217,119,6,.75); }
+    .btn-gold svg { width: 20px; height: 20px; stroke: #fff; transition: transform .25s; }
+    .btn-gold:hover svg { transform: translateX(4px); }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(217,119,6,.55); }
+      70% { box-shadow: 0 0 0 14px rgba(217,119,6,0); }
+      100% { box-shadow: 0 0 0 0 rgba(217,119,6,0); }
+    }
+    .btn-gold { animation: pulse-ring 2.8s ease-out infinite; }
+    .btn-gold:hover { animation: none; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 12px; padding: 17px 32px;
+      background: rgba(255,255,255,.06); color: #fff;
+      border: 1.5px solid rgba(255,255,255,.35); border-radius: 99px; font-weight: 600;
+      font-size: 1rem; backdrop-filter: blur(4px);
+      transition: border-color .25s, background .25s, transform .25s, box-shadow .25s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,.8); background: rgba(255,255,255,.12); transform: translateY(-3px); box-shadow: 0 12px 28px -10px rgba(0,0,0,.3); }
+    .btn-outline svg { width: 20px; height: 20px; }
     .btn-gold:focus-visible, .btn-outline:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
     .contact-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 38px; backdrop-filter: blur(6px); }
     .contact-card h3 { font-size: 1.2rem; color: #fff; margin-bottom: 24px; }
@@ -549,37 +586,37 @@
     </div>
 
     <div class="diensten-grid">
-      <div class="dienst rv" data-d="1">
+      <div class="dienst rv" style="transition-delay:.08s">
         <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
-        <p>Administraties en boekhoudingen</p>
+        <div><p>Administraties en boekhoudingen</p></div>
       </div>
-      <div class="dienst rv" data-d="1">
+      <div class="dienst rv" style="transition-delay:.16s">
         <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
-        <p>Samenstelling van jaarrekeningen</p>
+        <div><p>Samenstelling van jaarrekeningen</p></div>
       </div>
-      <div class="dienst wide rv" data-d="2">
+      <div class="dienst wide rv" style="transition-delay:.24s">
         <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg></span>
-        <p>Aangiften inkomstenbelasting, vennootschapsbelasting, dividendbelasting, loonbelasting, omzetbelasting, schenkingsrecht, successierecht, overlijdensaangiften etc.</p>
+        <div><p>Aangiften inkomstenbelasting, vennootschapsbelasting, dividendbelasting, loonbelasting, omzetbelasting, schenkingsrecht, successierecht, overlijdensaangiften etc.</p></div>
       </div>
-      <div class="dienst rv" data-d="1">
+      <div class="dienst rv" style="transition-delay:.32s">
         <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-        <p>Loonadministraties</p>
+        <div><p>Loonadministraties</p></div>
       </div>
-      <div class="dienst rv" data-d="2">
+      <div class="dienst rv" style="transition-delay:.40s">
         <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
-        <p>Overdracht en beëindiging van ondernemingen</p>
+        <div><p>Overdracht en beëindiging van ondernemingen</p></div>
       </div>
-      <div class="dienst wide rv" data-d="2">
+      <div class="dienst wide rv" style="transition-delay:.48s">
         <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.66 5.46l1.41-1.42a2 2 0 0 1 2.83 0l1.41 1.42M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></span>
-        <p>Advies bij ondernemingsproblematiek, fiscaliteit, financiering en financial planning</p>
+        <div><p>Advies bij ondernemingsproblematiek, fiscaliteit, financiering en financial planning</p></div>
       </div>
-      <div class="dienst wide rv" data-d="1">
+      <div class="dienst wide rv" style="transition-delay:.56s">
         <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
-        <p>Second opinion bij keuze van arbeidsongeschiktheidsverzekeringen, lijfrente/pensioenverzekeringen etc.</p>
+        <div><p>Second opinion bij keuze van arbeidsongeschiktheidsverzekeringen, lijfrente/pensioenverzekeringen etc.</p></div>
       </div>
-      <div class="dienst wide rv" data-d="2">
+      <div class="dienst wide rv" style="transition-delay:.64s">
         <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-        <p>Beoordeling van hypotheken en financieringsmogelijkheden</p>
+        <div><p>Beoordeling van hypotheken en financieringsmogelijkheden</p></div>
       </div>
     </div>
   </div>
