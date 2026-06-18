@@ -322,6 +322,22 @@
       html { scroll-behavior: auto; }
       .rv { opacity: 1; transform: none; }
     }
+
+    /* section banners */
+    .section-banner {
+      width: 100%; overflow: hidden; line-height: 0; position: relative;
+    }
+    .section-banner img {
+      width: 100%; max-height: 220px; object-fit: cover; object-position: center 30%;
+      display: block; filter: saturate(1.05) brightness(.98);
+      transition: transform 8s ease;
+    }
+    .section-banner:hover img { transform: scale(1.03); }
+    .section-banner::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(248,250,252,.18) 0%, rgba(30,58,138,.10) 50%, rgba(248,250,252,.22) 100%);
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
@@ -416,6 +432,11 @@
   </div>
 </section>
 
+<!-- banner 1: Frans Schulte (glimlachend, blauwe trui) + illustratie mensen houden gebouw omhoog -->
+<div class="section-banner" aria-hidden="true">
+  <img src="images/banner-1.jpg" alt="" loading="lazy">
+</div>
+
 <!-- UITGANGSPUNTEN -->
 <section id="uitgangspunten">
   <div class="wrap">
@@ -446,6 +467,11 @@
     </div>
   </div>
 </section>
+
+<!-- banner 2: Frans Schulte aan bureau + illustratie man opent raam naar wolken -->
+<div class="section-banner" aria-hidden="true">
+  <img src="images/banner-2.jpg" alt="" loading="lazy">
+</div>
 
 <!-- VISIE -->
 <section id="visie">
@@ -479,6 +505,11 @@
     </div>
   </div>
 </section>
+
+<!-- banner 3: Frans Schulte gebarend/pratend + illustratie mensen met grote klok -->
+<div class="section-banner" aria-hidden="true">
+  <img src="images/banner-3.jpg" alt="" loading="lazy">
+</div>
 
 <!-- DIENSTEN -->
 <section id="diensten">
@@ -534,6 +565,11 @@
   </div>
 </section>
 
+<!-- banner 4: Frans Schulte schrijvend aan tafel + illustratie mensen bouwen met blokken -->
+<div class="section-banner" aria-hidden="true">
+  <img src="images/banner-4.jpg" alt="" loading="lazy">
+</div>
+
 <!-- WERKWIJZE -->
 <section id="werkwijze">
   <div class="wrap">
@@ -571,6 +607,11 @@
     </div>
   </div>
 </section>
+
+<!-- banner 5: Frans Schulte bij laptop glimlachend + illustratie vliegende mappen/documenten -->
+<div class="section-banner" aria-hidden="true">
+  <img src="images/banner-5.jpg" alt="" loading="lazy">
+</div>
 
 <!-- OVER SCHULTE -->
 <section id="over">
