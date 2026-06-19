@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Is het al tijd voor Málaga?</title>
+  <meta name="description" content="Aftellen naar Málaga. Is het al tijd? Kijk hier!" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>" />
+  <style>
+    :root {
+      --zon: #ffd23f;
+      --zee: #2ec4b6;
+      --diep: #0b3954;
+      --wit: #fffaf0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, #62cff4 0%, #2c67f2 100%);
+      color: var(--wit);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      overflow-x: hidden;
+    }
+    .zon {
+      font-size: clamp(4rem, 18vw, 9rem);
+      line-height: 1;
+      filter: drop-shadow(0 0 30px rgba(255, 210, 63, 0.7));
+      animation: drijven 6s ease-in-out infinite;
+    }
+    @keyframes drijven {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
+    }
+    h1 {
+      font-size: clamp(1.8rem, 6vw, 3.5rem);
+      margin: 0.5rem 0 0.25rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .antwoord {
+      font-size: clamp(3rem, 14vw, 7rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin: 0.5rem 0;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+    .aftellen {
+      display: flex;
+      gap: clamp(0.6rem, 3vw, 1.5rem);
+      margin: 1.5rem 0 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .vak {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 1rem clamp(0.8rem, 3vw, 1.6rem);
+      min-width: 80px;
+    }
+    .vak .getal {
+      font-size: clamp(1.8rem, 7vw, 3rem);
+      font-weight: 800;
+      display: block;
+    }
+    .vak .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.85;
+    }
+    .sub {
+      margin-top: 1.5rem;
+      opacity: 0.85;
+      font-size: 1rem;
+    }
+    footer {
+      position: fixed;
+      bottom: 1rem;
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="zon" id="zon">☀️</div>
+  <h1>Is het al tijd voor Málaga?</h1>
+  <div class="antwoord" id="antwoord">…</div>
+
+  <div class="aftellen" id="aftellen">
+    <div class="vak"><span class="getal" id="dagen">0</span><span class="label">dagen</span></div>
+    <div class="vak"><span class="getal" id="uren">0</span><span class="label">uren</span></div>
+    <div class="vak"><span class="getal" id="minuten">0</span><span class="label">minuten</span></div>
+    <div class="vak"><span class="getal" id="seconden">0</span><span class="label">seconden</span></div>
+  </div>
+
+  <p class="sub" id="sub"></p>
+
+  <footer>ishetaltijdvoormalaga.nl</footer>
+
+  <script>
+    // ─────────────────────────────────────────────
+    //  PAS HIER JE VERTREKDATUM AAN (jaar, maand, dag, uur, minuut)
+    //  Let op: maand is 0-gebaseerd! 0 = januari, 6 = juli, 11 = december
+    const VERTREK = new Date(2026, 6, 1, 9, 0, 0); // 1 juli 2026, 09:00
+    // ─────────────────────────────────────────────
+
+    const $ = (id) => document.getElementById(id);
+
+    function update() {
+      const nu = new Date();
+      const verschil = VERTREK - nu;
+
+      if (verschil <= 0) {
+        $("antwoord").textContent = "JA! 🎉🏖️";
+        $("zon").textContent = "🏖️";
+        $("aftellen").style.display = "none";
+        $("sub").textContent = "Het is tijd voor Málaga. Geniet ervan!";
+        return;
+      }
+
+      $("antwoord").textContent = "Nog niet 😎";
+
+      const sec = Math.floor(verschil / 1000);
+      const dagen = Math.floor(sec / 86400);
+      const uren = Math.floor((sec % 86400) / 3600);
+      const minuten = Math.floor((sec % 3600) / 60);
+      const seconden = sec % 60;
+
+      $("dagen").textContent = dagen;
+      $("uren").textContent = String(uren).padStart(2, "0");
+      $("minuten").textContent = String(minuten).padStart(2, "0");
+      $("seconden").textContent = String(seconden).padStart(2, "0");
+
+      const datumTekst = VERTREK.toLocaleDateString("nl-NL", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+      $("sub").textContent = "Aftellen naar " + datumTekst;
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
